@@ -8,36 +8,37 @@
   櫃買指數          data/snapshot/tpex_index.json（櫃買中心，由 update_chips.py 累積）
   台指期日盤／夜盤  data/snapshot/futures/quotes.json（期交所，由 update_futures.py 累積）
   美股、VIX、美債、原油、日經、比特幣
-                    https://fred.stlouisfed.org/graph/fredgraph.csv?id=代號（美國聖路易聯邦準備銀行 FRED，免金鑰；美國時間隔天才有）
+                    https://query1.finance.yahoo.com/v8/finance/chart/代號（Yahoo Finance，非官方介面、免金鑰）
+                    原本用 FRED（聖路易聯準銀行），但 FRED 不回應 GitHub 雲端主機（2026-12-07 實測逾時），所以改用 Yahoo。
   美元／台幣        https://rate.bot.com.tw/xrt/flcsv/0/L3M/USD（臺灣銀行牌告，近 3 個月；取即期買賣中間價）
-沒做的：費城半導體、黃金、台積電 ADR、那斯達克期貨等 —— 找不到免費、穩定、官方的來源（FRED 沒有）。
+沒做的：費城半導體、黃金、台積電 ADR、那斯達克期貨等（Yahoo 其實有，之後要加只要在 WORLD 加一行）。
 
 產出：
   data/market/cards.json             行情卡（含近一年收盤，畫小走勢與歷史圖）
   data/market/intraday/taiex.json    加權指數最新一天分時（每分鐘）
 """
-import csv, datetime as dt, io, math, os, re, sys, urllib.request
+import csv, datetime as dt, io, json, math, os, re, sys, urllib.parse, urllib.request
 
 sys.path.insert(0, os.path.dirname(__file__))
 from common import UA, read_json, write_json, set_status, datetime_tw, num, fetch_json, latest_snapshot  # noqa: E402
 
 HIST = 260          # 每張卡保留幾筆歷史（約一年）
-FRED = [            # (卡片 id, FRED 代號, 名稱, 小數位, 單位)
-    ('spx', 'SP500', 'S&P 500', 2, ''),
-    ('ndx', 'NASDAQCOM', '那斯達克綜合', 2, ''),
-    ('dji', 'DJIA', '道瓊工業', 2, ''),
-    ('vix', 'VIXCLS', 'VIX 恐慌指數', 2, ''),
-    ('us10y', 'DGS10', '美債 10 年殖利率', 2, '%'),
-    ('wti', 'DCOILWTICO', 'WTI 原油', 2, '美元'),
-    ('brent', 'DCOILBRENTEU', '布蘭特原油', 2, '美元'),
-    ('n225', 'NIKKEI225', '日經 225', 2, ''),
-    ('btc', 'CBBTCUSD', '比特幣（Coinbase）', 0, '美元'),
+WORLD = [           # (卡片 id, Yahoo 代號, 名稱, 小數位, 單位, 說明)
+    ('spx', '^GSPC', 'S&P 500', 2, '', None),
+    ('ndx', '^IXIC', '那斯達克綜合', 2, '', None),
+    ('dji', '^DJI', '道瓊工業', 2, '', None),
+    ('vix', '^VIX', 'VIX 恐慌指數', 2, '', None),
+    ('us10y', '^TNX', '美債 10 年殖利率', 3, '%', None),
+    ('wti', 'CL=F', 'WTI 原油（期貨近月）', 2, '美元', '期貨幾乎 24 小時交易，最後一筆可能是盤中價'),
+    ('brent', 'BZ=F', '布蘭特原油（期貨近月）', 2, '美元', '期貨幾乎 24 小時交易，最後一筆可能是盤中價'),
+    ('n225', '^N225', '日經 225', 2, '', None),
+    ('btc', 'BTC-USD', '比特幣', 0, '美元', '24 小時交易，日期以 UTC 切換；最後一筆是抓取當下的價格'),
 ]
 
 
-def get_text(url):
+def get_text(url, timeout=40):
     req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=40) as r:
+    with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read().decode('utf-8-sig', 'replace')
 
 
@@ -68,23 +69,29 @@ def tw_cards(log):
     return [c for c in out if c]
 
 
-def fred_cards(log, errors):
+def world_cards(log, errors):
+    """國際行情：Yahoo Finance 的日線（非官方介面，免金鑰）。每次重抓近 2 年整段，日期用交易所當地時間。"""
     out = []
-    start = (datetime_tw().date() - dt.timedelta(days=420)).isoformat()
-    for cid, sid, name, dec, unit in FRED:
+    for cid, sym, name, dec, unit, note in WORLD:
         cache = f'snapshot/market/{cid}.json'
         old = read_json(cache, {}) or {}
         try:
-            txt = get_text(f'https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd={start}')
-            for r in list(csv.reader(io.StringIO(txt)))[1:]:
-                if len(r) >= 2 and r[1].strip() not in ('', '.'):
-                    old[r[0]] = num(r[1])
+            j = json.loads(get_text(f'https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?range=2y&interval=1d', timeout=20))
+            r = j['chart']['result'][0]
+            off = r['meta'].get('gmtoffset', 0)
+            new = {}
+            for t, c in zip(r.get('timestamp') or [], r['indicators']['quote'][0].get('close') or []):
+                if c is not None:
+                    new[dt.datetime.fromtimestamp(t + off, dt.timezone.utc).strftime('%Y-%m-%d')] = round(c, 4)
+            if len(new) < 2:
+                raise RuntimeError('沒有回傳資料')
+            old = new
             write_json(cache, old)
         except Exception as e:
             errors.append(f'{name}：{e}')
             log(f'{name} 抓取失敗，用上次的資料：{e}')
-        c = card(cid, name, 'world', 'FRED（聖路易聯準銀行）', sorted([d, v] for d, v in old.items()), decimals=dec, unit=unit,
-                 note='美國時間的收盤，FRED 通常隔天才更新')
+        c = card(cid, name, 'world', 'Yahoo Finance', sorted([d, v] for d, v in old.items()), decimals=dec, unit=unit,
+                 note=note or '交易所當地時間的收盤（台灣晚上更新時，美股是前一個交易日）')
         if c:
             out.append(c)
     return out
@@ -165,7 +172,7 @@ def main():
     errors = []
     try:
         cards = tw_cards(log)
-        cards += fred_cards(log, errors)
+        cards += world_cards(log, errors)
         u = usd_card(log, errors)
         if u:
             cards.append(u)

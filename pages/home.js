@@ -140,7 +140,7 @@
           const cs = all.filter(c => c.group === g).map(cardEl).filter(Boolean);
           if (cs.length) body.append(h('div.section-head.mt', h('b', label)), h('div.mk-grid', cs));
         });
-        body.appendChild(h('p.note', '※ 來源：證交所、櫃買中心、期交所、美國聖路易聯準銀行 FRED、臺灣銀行。費城半導體、黃金、台積電 ADR 等沒有免費的官方來源，暫不提供。'));
+        body.appendChild(h('p.note', '※ 來源：證交所、櫃買中心、期交所、Yahoo Finance（國際行情）、臺灣銀行。'));
       }
       paint();
     },
