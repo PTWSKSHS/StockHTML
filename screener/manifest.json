@@ -1,0 +1,8 @@
+{
+  "note": "選股條件清單：每一行是一個條件檔（一個檔可放多個條件）。新增條件＝在 screener/ 放一個檔＋在這裡加一行。範本：_template.js",
+  "files": [
+    { "file": "chip.js",  "enabled": true },
+    { "file": "tech.js",  "enabled": true },
+    { "file": "radar.js", "enabled": true }
+  ]
+}

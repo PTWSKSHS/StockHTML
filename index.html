@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>台股看盤</title>
+  <!-- APP_VERSION：每次更新程式就改這個數字，瀏覽器就會重新下載，不會用到舊快取 -->
+  <script>window.APP_VERSION = '7.8'; document.write('<link rel="stylesheet" href="css/app.css?v=' + window.APP_VERSION + '">');</script>
+</head>
+<body class="theme-dark">
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <h1>台股看盤</h1>
+        <p class="sub">上市＋上櫃｜紅漲綠跌｜<span id="data-mode"></span></p>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-ghost" id="btn-theme" title="切換深色／淺色">🌙</button>
+        <button class="btn btn-ghost" id="btn-settings" title="設定">⚙ 設定</button>
+        <span class="top-pages" id="top-pages"></span>
+        <button class="btn btn-ghost" id="btn-layout" title="切換電腦版／手機版">📱 手機版</button>
+      </div>
+    </header>
+    <nav class="tabs" id="nav"></nav>
+    <main id="page" class="page"></main>
+    <footer class="foot">資料僅供參考，不構成投資建議。｜圖表：<a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a> Lightweight Charts™ 5.3.0</footer>
+  </div>
+
+  <!-- 第三方函式庫（鎖定版本，放在專案內） -->
+  <script src="vendor/lightweight-charts-5.3.0/lightweight-charts.standalone.production.js"></script>
+
+  <!-- 我們自己的程式（版本號在 <head> 的 APP_VERSION） -->
+  <script>
+    [
+      // 核心（一般情況下不需要修改）
+      'js/core/util.js', 'js/core/store.js', 'js/core/data.js', 'js/core/ta.js',
+      'js/core/indicator-engine.js', 'js/core/screener-engine.js', 'js/core/registry.js', 'js/core/watch.js', 'js/core/stance.js',
+      // 共用元件
+      'js/components/modal.js', 'js/components/chart-theme.js', 'js/components/history-modal.js',
+      'js/components/intraday-modal.js', 'js/components/rank-table.js', 'js/components/kline-chart.js',
+      'js/components/settings-panel.js', 'js/components/date-pick.js', 'js/components/stock-extra.js',
+      // 啟動：讀 pages/manifest.json 與 indicators/manifest.json，再載入各頁面與指標檔
+      'js/core/app.js',
+    ].forEach(f => document.write('<script src="' + f + '?v=' + window.APP_VERSION + '"><\/script>'));
+  </script>
+</body>
+</html>

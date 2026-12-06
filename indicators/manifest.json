@@ -1,0 +1,18 @@
+{
+  "說明": "技術指標清單。順序＝預設排列；enabled＝預設是否顯示。新增指標：把檔案放進 indicators/，再在下面加一行。helpers 是共用工具，會最先載入。",
+  "helpers": ["sig-common.js"],
+  "indicators": [
+    { "id": "ma",             "file": "ma.js",             "enabled": true },
+    { "id": "boll",           "file": "boll.js",           "enabled": false },
+    { "id": "turn",           "file": "turn.js",           "enabled": true },
+    { "id": "aiba",           "file": "aiba.js",           "enabled": false },
+    { "id": "kd",             "file": "kd.js",             "enabled": true },
+    { "id": "macd",           "file": "macd.js",           "enabled": true },
+    { "id": "sig-rsi2",       "file": "sig-rsi2.js",       "enabled": false },
+    { "id": "sig-boll",       "file": "sig-boll.js",       "enabled": false },
+    { "id": "sig-kd",         "file": "sig-kd.js",         "enabled": false },
+    { "id": "sig-supertrend", "file": "sig-supertrend.js", "enabled": false },
+    { "id": "sig-turtle",     "file": "sig-turtle.js",     "enabled": false },
+    { "id": "sig-macross",    "file": "sig-macross.js",    "enabled": false }
+  ]
+}

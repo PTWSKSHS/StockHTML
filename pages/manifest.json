@@ -1,0 +1,20 @@
+{
+  "說明": "頁面清單。順序＝導覽列預設順序；enabled＝預設是否顯示。新增頁面：把檔案放進 pages/，再在下面加一行。寫 place＝top 的頁面放在右上角按鈕列，不佔導覽列。",
+  "pages": [
+    { "id": "home",          "file": "home.js",          "enabled": true },
+    { "id": "watchlist",     "file": "watchlist.js",     "enabled": true },
+    { "id": "stock",         "file": "stock.js",         "enabled": true },
+    { "id": "institutional", "file": "institutional.js", "enabled": true },
+    { "id": "margin",        "file": "margin.js",        "enabled": true },
+    { "id": "futures",       "file": "futures.js",       "enabled": true },
+    { "id": "heatmap",       "file": "heatmap.js",       "enabled": true },
+    { "id": "screener",      "file": "screener.js",      "enabled": true },
+    { "id": "signals",       "file": "signals.js",       "enabled": true },
+    { "id": "backtest",      "file": "backtest.js",      "enabled": true },
+    { "id": "active-etf",    "file": "active-etf.js",    "enabled": true },
+    { "id": "disposition",   "file": "disposition.js",   "enabled": true },
+    { "id": "calendar",      "file": "calendar.js",      "enabled": true },
+    { "id": "guide",         "file": "guide.js",         "enabled": true, "place": "top" },
+    { "id": "status",        "file": "status.js",        "enabled": true, "place": "top" }
+  ]
+}

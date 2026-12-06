@@ -1,0 +1,84 @@
+# 每個交易日晚上自動更新資料，並發佈成網站
+#
+# 做的事：
+#   1. 取出程式（main 分支）和上次的資料（data 分支）
+#   2. 跑 scripts/update_all.py 抓當天盤後資料
+#   3. 把新資料存回 data 分支：每次都蓋掉，只保留最新一份，專案不會越來越大
+#   4. 程式＋資料一起發佈到 GitHub Pages
+#   5. 有任何一項更新失敗，這次執行會標成失敗，GitHub 會寄 email 通知
+#      （網站還是會發佈，成功的部分照樣更新）
+#
+# 手動執行：GitHub 專案頁 → Actions → 每日更新 → Run workflow
+
+name: 每日更新
+
+on:
+  schedule:
+    # GitHub 用的是 UTC 時間：13:30 UTC = 台灣晚上 21:30，週一到週五
+    # 免費方案的排程常常會晚 10～30 分鐘才開始，這是正常的
+    - cron: '30 13 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write   # 存回 data 分支
+  pages: write      # 發佈網站
+  id-token: write
+
+concurrency:
+  group: daily-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      TZ: Asia/Taipei
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: 取出程式
+        uses: actions/checkout@v4
+
+      - name: 取出上次的資料
+        uses: actions/checkout@v4
+        with:
+          ref: data
+          path: data
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 抓盤後資料
+        id: upd
+        continue-on-error: true
+        run: python scripts/update_all.py
+
+      - name: 存回 data 分支（只留最新一份）
+        working-directory: data
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan latest
+          git add -A
+          git commit -q -m "資料 $(date '+%Y-%m-%d %H:%M')"
+          git push -f origin latest:data
+
+      - name: 準備網站檔案
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: 發佈網站
+        id: deploy
+        uses: actions/deploy-pages@v4
+
+      - name: 有失敗的項目就通知
+        if: steps.upd.outcome == 'failure'
+        run: |
+          echo "::error::部分資料更新失敗，請看上面「抓盤後資料」那一步，或網站的「🩺 狀態」頁"
+          exit 1

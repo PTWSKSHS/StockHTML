@@ -1,0 +1,7 @@
+# 資料另外放在 GitHub 的 data 分支（只保留最新一份，避免專案越來越大）
+data/
+# 參考截圖、本機工具設定，不上傳
+reference/
+.claude/
+__pycache__/
+*.pyc
