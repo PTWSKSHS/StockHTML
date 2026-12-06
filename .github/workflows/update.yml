@@ -34,7 +34,7 @@ jobs:
     timeout-minutes: 150
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy1.outputs.page_url || steps.deploy2.outputs.page_url }}
     env:
       TZ: Asia/Taipei
       PYTHONIOENCODING: utf-8
@@ -74,7 +74,18 @@ jobs:
           path: .
 
       - name: 發佈網站
-        id: deploy
+        id: deploy1
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      # GitHub 偶爾剛上傳完會「找不到檔案」，等一下再試一次
+      - name: 稍等再試
+        if: steps.deploy1.outcome == 'failure'
+        run: sleep 60
+
+      - name: 發佈網站（重試）
+        id: deploy2
+        if: steps.deploy1.outcome == 'failure'
         uses: actions/deploy-pages@v4
 
       - name: 有失敗的項目就通知
