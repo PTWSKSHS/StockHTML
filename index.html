@@ -4,8 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>台股看盤</title>
+  <!-- 讓手機可以「安裝」成 App（主畫面圖示、全螢幕開啟） -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="icon" type="image/png" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="台股看盤">
   <!-- APP_VERSION：每次更新程式就改這個數字，瀏覽器就會重新下載，不會用到舊快取 -->
-  <script>window.APP_VERSION = '7.9'; document.write('<link rel="stylesheet" href="css/app.css?v=' + window.APP_VERSION + '">');</script>
+  <script>window.APP_VERSION = '8.0'; document.write('<link rel="stylesheet" href="css/app.css?v=' + window.APP_VERSION + '">');</script>
 </head>
 <body class="theme-dark">
   <div id="app">
@@ -42,6 +50,10 @@
       // 啟動：讀 pages/manifest.json 與 indicators/manifest.json，再載入各頁面與指標檔
       'js/core/app.js',
     ].forEach(f => document.write('<script src="' + f + '?v=' + window.APP_VERSION + '"><\/script>'));
+  </script>
+  <script>
+    // 安裝成 App 需要的 Service Worker（不做快取，只是讓瀏覽器允許安裝）
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   </script>
 </body>
 </html>

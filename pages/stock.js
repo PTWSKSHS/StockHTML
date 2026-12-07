@@ -73,13 +73,20 @@
       const segIv = h('div.seg');
       const chipsEl = h('div.ind-chips');
       const renderChips = () => {
+        const keep = chipsEl.scrollLeft;
         chipsEl.innerHTML = '';
         for (const m of IndicatorEngine.list().filter(x => x.loaded)) {
           chipsEl.appendChild(h('button.chip' + (m.enabled ? '.on' : ''), { title: m.def.description || '', onclick: () => IndicatorEngine.setEnabled(m.id, !m.enabled) }, m.def.short));
         }
-        chipsEl.appendChild(h('button.chip.ghost', { onclick: () => SettingsPanel.open('indicators') }, '⚙ 參數'));
+        chipsEl.scrollLeft = keep;   // 按了指標後重畫，捲動位置不要跳回最左邊
       };
-      el.appendChild(h('div.toolbar', [segIv, chipsEl]));
+      // 指標按鈕只排一列，放不下就左右滑；滑鼠滾輪上下滾 → 左右捲
+      chipsEl.addEventListener('wheel', e => {
+        if (chipsEl.scrollWidth <= chipsEl.clientWidth || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+        chipsEl.scrollLeft += e.deltaY; e.preventDefault();
+      }, { passive: false });
+      const paramBtn = h('button.chip.ghost', { onclick: () => SettingsPanel.open('indicators') }, '⚙ 參數');
+      el.appendChild(h('div.toolbar', [segIv, chipsEl, paramBtn]));
       const chartBox = h('div.card.chart-card');
       el.appendChild(chartBox);
       // 指標多空總覽（可收合，記住開關）
