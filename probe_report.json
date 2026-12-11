@@ -1,0 +1,1117 @@
+{
+ "date": "20261204",
+ "at": "2026-12-05 20:27:20",
+ "results": [
+  {
+   "group": "TWSE",
+   "name": "每日全部個股收盤 MI_INDEX",
+   "url": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261204&type=ALLBUT0999&response=json",
+   "ok": true,
+   "status": 200,
+   "contentType": "application/json;charset=UTF-8",
+   "bytes": 249403,
+   "sec": 0.1,
+   "shape": {
+    "type": "object",
+    "keys": [
+     "tables",
+     "type",
+     "params",
+     "stat",
+     "date"
+    ],
+    "stat": "OK",
+    "tables": [
+     {
+      "title": "115年12月04日 價格指數(臺灣證券交易所)",
+      "fields": [
+       "指數",
+       "收盤指數",
+       "漲跌(+/-)",
+       "漲跌點數",
+       "漲跌百分比(%)",
+       "特殊處理註記"
+      ],
+      "rows": 56
+     },
+     {
+      "title": "價格指數(跨市場)",
+      "fields": [
+       "指數",
+       "收盤指數",
+       "漲跌(+/-)",
+       "漲跌點數",
+       "漲跌百分比(%)",
+       "特殊處理註記"
+      ],
+      "rows": 46
+     },
+     {
+      "title": "價格指數(臺灣指數公司)",
+      "fields": [
+       "指數",
+       "收盤指數",
+       "漲跌(+/-)",
+       "漲跌點數",
+       "漲跌百分比(%)",
+       "特殊處理註記"
+      ],
+      "rows": 36
+     },
+     {
+      "title": "報酬指數(臺灣證券交易所)",
+      "fields": [
+       "報酬指數",
+       "收盤指數",
+       "漲跌(+/-)",
+       "漲跌點數",
+       "漲跌百分比(%)",
+       "特殊處理註記"
+      ],
+      "rows": 47
+     },
+     {
+      "title": "報酬指數(跨市場)",
+      "fields": [
+       "報酬指數",
+       "收盤指數",
+       "漲跌(+/-)",
+       "漲跌點數",
+       "漲跌百分比(%)",
+       "特殊處理註記"
+      ],
+      "rows": 47
+     },
+     {
+      "title": "報酬指數(臺灣指數公司)",
+      "fields": [
+       "報酬指數",
+       "收盤指數",
+       "漲跌(+/-)",
+       "漲跌點數",
+       "漲跌百分比(%)",
+       "特殊處理註記"
+      ],
+      "rows": 34
+     },
+     {
+      "title": "115年12月04日 大盤統計資訊",
+      "fields": [
+       "成交統計",
+       "成交金額(元)",
+       "成交股數(股)",
+       "成交筆數"
+      ],
+      "rows": 17
+     },
+     {
+      "title": "漲跌證券數合計",
+      "fields": [
+       "類型",
+       "整體市場",
+       "股票"
+      ],
+      "rows": 5
+     },
+     {
+      "title": "115年12月04日 每日收盤行情(全部(不含權證、牛熊證、可展延牛熊證))",
+      "fields": [
+       "證券代號",
+       "證券名稱",
+       "成交股數",
+       "成交筆數",
+       "成交金額",
+       "開盤價",
+       "最高價",
+       "最低價",
+       "收盤價",
+       "漲跌(+/-)"
+      ],
+      "rows": 1395
+     },
+     {
+      "title": null,
+      "fields": [],
+      "rows": 0
+     }
+    ]
+   }
+  },
+  {
+   "group": "TWSE",
+   "name": "個股單月日K STOCK_DAY",
+   "url": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261201&stockNo=2330&response=json",
+   "ok": true,
+   "status": 200,
+   "contentType": "application/json;charset=UTF-8",
+   "bytes": 1301,
+   "sec": 0.04,
+   "shape": {
+    "type": "object",
+    "keys": [
+     "stat",
+     "date",
+     "title",
+     "fields",
+     "data",
+     "notes",
+     "total"
+    ],
+    "stat": "OK",
+    "fields": [
+     "日期",
+     "成交股數",
+     "成交金額",
+     "開盤價",
+     "最高價",
+     "最低價",
+     "收盤價",
+     "漲跌價差",
+     "成交筆數",
+     "註記"
+    ],
+    "rows": 4,
+    "first": [
+     "115/12/01",
+     "40,249,937",
+     "92,405,821,913",
+     "2,270.00",
+     "2,335.00",
+     "2,270.00",
+     "2,280.00",
+     " 0.00",
+     "104,751",
+     ""
+    ]
+   }
+  },
+  {
+   "group": "TWSE",
+   "name": "大盤成交/指數 FMTQIK",
+   "url": "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20261201&response=json",
+   "ok": true,
+   "status": 200,
+   "contentType": "application/json;charset=UTF-8",
+   "bytes": 875,
+   "sec": 0.05,
+   "shape": {
+    "type": "object",
+    "keys": [
+     "stat",
+     "date",
+     "title",
+     "hints",
+     "fields",
+     "data",
+     "notes"
+    ],
+    "stat": "OK",
+    "fields": [
+     "日期",
+     "成交股數",
+     "成交金額",
+     "成交筆數",
+     "發行量加權股價指數",
+     "漲跌點數"
+    ],
+    "rows": 4,
+    "first": [
+     "115/12/01",
+     "12,604,360,605",
+     "1,042,833,122,430",
+     "4,524,685",
+     "41,540.04",
+     "420.49"
+    ]
+   }
+  },
+  {
+   "group": "TWSE",
+   "name": "加權指數歷史 MI_5MINS_HIST",
+   "url": "https://www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date=20261201&response=json",
+   "ok": true,
+   "status": 200,
+   "contentType": "application/json;charset=UTF-8",
+   "bytes": 440,
+   "sec": 0.04,
+   "shape": {
+    "type": "object",
+    "keys": [
+     "stat",
+     "title",
+     "date",
+     "fields",
+     "data",
+     "total"
+    ],
+    "stat": "OK",
+    "fields": [
+     "日期",
+     "開盤指數",
+     "最高指數",
+     "最低指數",
+     "收盤指數"
+    ],
+    "rows": 4,
+    "first": [
+     "115/12/01",
+     "41,118.57",
+     "42,291.20",
+     "41,118.57",
+     "41,540.04"
+    ]
+   }
+  },
+  {
+   "group": "TWSE",
+   "name": "三大法人金額 BFI82U",
+   "url": "https://www.twse.com.tw/rwd/zh/fund/BFI82U?type=day&dayDate=20261204&response=json",
+   "ok": true,
+   "status": 200,
+   "contentType": "application/json;charset=UTF-8",
+   "bytes": 1769,
+   "sec": 0.14,
+   "shape": {
+    "type": "object",
+    "keys": [
+     "stat",
+     "date",
+     "title",
+     "fields",
+     "data",
+     "params",
+     "notes",
+     "hints"
+    ],
+    "stat": "OK",
+    "fields": [
+     "單位名稱",
+     "買進金額",
+     "賣出金額",
+     "買賣差額"
+    ],
+    "rows": 6,
+    "first": [
+     "自營商(自行買賣)",
+     "8,109,054,798",
+     "10,854,915,563",
+     "-2,745,860,765"
+    ]
+   }
+  },
+  {
+   "group": "TWSE",
+   "name": "三大法人個股 T86",
+   "url": "https://www.twse.com.tw/rwd/zh/fund/T86?date=20261204&selectType=ALL&response=json",
+   "ok": true,
+   "status": 200,
+   "contentType": "application/json;charset=UTF-8",
+   "bytes": 2057470,
+   "sec": 0.24,
+   "shape": {
+    "type": "object",
+    "keys": [
+     "stat",
+     "date",
+     "title",
+     "hints",
+     "fields",
+     "data",
+     "selectType",
+     "notes",
+     "total"
+    ],
+    "stat": "OK",
+    "fields": [
+     "證券代號",
+     "證券名稱",
+     "外陸資買進股數(不含外資自營商)",
+     "外陸資賣出股數(不含外資自營商)",
+     "外陸資買賣超股數(不含外資自營商)",
+     "外資自營商買進股數",
+     "外資自營商賣出股數",
+     "外資自營商買賣超股數",
+     "投信買進股數",
+     "投信賣出股數",
+     "投信買賣超股數",
+     "自營商買賣超股數"
+    ],
+    "rows": 16060,
+    "first": [
+     "00991A",
+     "主動復華未來50  ",
+     "111,963,050",
+     "43,820,000",
+     "68,143,050",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "17,424,174",
+     "2,735,000",
+     "0",
+     "2,735,000",
+     "22,098,797",
+     "7,409,623",
+     "14,689,174",
+     "85,567,224"
+    ]
+   }
+  },
+  {
+   "group": "TWSE",
+   "name": "融資融券 MI_MARGN",
+   "url": "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?date=20261204&selectType=ALL&response=json",
+   "ok": true,
+   "status": 200,
+   "contentType": "application/json;charset=UTF-8",
+   "bytes": 130024,
+   "sec": 0.17,
+   "shape": {
+    "type": "object",
+    "keys": [
+     "stat",
+     "date",
+     "tables"
+    ],
+    "stat": "OK",
+    "tables": [
+     {
+      "title": "115年12月04日 信用交易統計",
+      "fields": [
+       "項目",
+       "買進",
+       "賣出",
+       "現金(券)償還",
+       "前日餘額",
+       "今日餘額"
+      ],
+      "rows": 3
+     },
+     {
+      "title": "115年12月04日 融資融券彙總 (全部)",
+      "fields": [
+       "代號",
+       "名稱",
+       "買進",
+       "賣出",
+       "現金償還",
+       "前日餘額",
+       "今日餘額",
+       "次一營業日限額",
+       "買進",
+       "賣出"
+      ],
+      "rows": 1315
+     }
+    ]
+   }
+  },
+  {
+   "group": "TWSE",
+   "name": "處置股 punish",
+   "url": "https://www.twse.com.tw/rwd/zh/announcement/punish?response=json",
+   "ok": true,
+   "status": 200,
+   "contentType": "application/json;charset=UTF-8",
+   "bytes": 10362,
+   "sec": 0.02,
+   "shape": {
+    "type": "object",
+    "keys": [
+     "stat",
+     "title",
+     "fields",
+     "data",
+     "count",
+     "total"
+    ],
+    "stat": "OK",
+    "fields": [
+     "編號",
+     "公布日期",
+     "證券代號",
+     "證券名稱",
+     "累計",
+     "處置條件",
+     "處置起迄時間",
+     "處置措施",
+     "處置內容",
+     "備註"
+    ],
+    "rows": 7,
+    "first": [
+     1,
+     "115/12/03",
+     "2313",
+     "華通",
+     1,
+     "連續三次",
+     "115/12/04～115/12/10",
+     "第一次處置",
+     "１處置原因：該有價證券之交易，連續三個營業日達本公司「公布注意交易資訊」標準。\n２處置期間：自民國一百十五年十二月四日起至一百十五年十二月十日﹝五個營業日，如遇：ａ有價證券最後交易日在處置期間，僅處置至最後交易日，ｂ有價證券停止買賣、全日暫停交易則順延執行，ｃ開休市日變動則調整處置迄日〕。\n３處置措施：\nａ以人工管制之撮合終端機執行撮合作業（約每二分鐘撮合一次）。\nｂ投資人每日委託買賣該有價證券數量單筆達十交易單位或多筆累積達三十交易單位以上時，應就其當日已委託之買賣，向該投資人收取全部之買進價金或賣出證券。\nｃ信用交易部分，應收足融資自備款或融券保證金。有關信用交易了結部分，則依相關規定辦理。\n",
+     "\n提供處置有價證券連結資訊<br>\n1.<a href='notice.html?querytype=2&startDate=20261103&endDate=20261203&stockNo=2313' target='_blank'>處置原因</a>：提供公布日期近一個月之「公布注意交易資訊」數據標準<br>\n2.<a href='https://mopsov.twse.com.tw/mops/web/t146sb05?step=1&firstin=Y&co_id=2313' target='_blank'>公開資訊觀測站</a>：提供財務業務與重大訊息之精華版資訊\n"
+    ]
+   }
+  },
+  {
+   "group": "TWSE",
+   "name": "注意股 notice",
+   "url": "https://www.twse.com.tw/rwd/zh/announcement/notice?response=json",
+   "ok": true,
+   "status": 200,
+   "contentType": "application/json;charset=UTF-8",
+   "bytes": 463,
+   "sec": 0.04,
+   "shape": {
+    "type": "object",
+    "keys": [
+     "stat",
+     "title",
+     "fields",
+     "data",
+     "params",
+     "count",
+     "total"
+    ],
+    "stat": "OK",
+    "fields": [
+     "編號",
+     "證券代號",
+     "證券名稱",
+     "累計次數",
+     "注意交易資訊",
+     "日期",
+     "收盤價",
+     "本益比"
+    ],
+    "rows": 0,
+    "first": null
+   }
+  },
+  {
+   "group": "TWSE",
+   "name": "除權息預告 TWT48U",
+   "url": "https://www.twse.com.tw/rwd/zh/exRight/TWT48U?response=json",
+   "ok": true,
+   "status": 200,
+   "contentType": "application/json;charset=UTF-8",
+   "bytes": 18165,
+   "sec": 0.05,
+   "shape": {
+    "type": "object",
+    "keys": [
+     "stat",
+     "title",
+     "fields",
+     "data",
+     "formula",
+     "notes",
+     "sortKind"
+    ],
+    "stat": "OK",
+    "fields": [
+     "除權除息日期",
+     "股票代號",
+     "名稱",
+     "除權息",
+     "無償配股率",
+     "現金增資配股率",
+     "現金增資認購價",
+     "現金股利",
+     "詳細資料",
+     "參考價<br>試算",
+     "最近一次申報資料 季別/日期",
+     "最近一次申報每股 (單位)淨值"
+    ],
+    "rows": 64,
+    "first": [
+     "115年12月08日",
+     "00400A",
+     "主動國泰動能高息",
+     "息",
+     "0.00000000",
+     "0.00000000",
+     "0.00000000",
+     "0.06000000",
+     "00400A,20261208",
+     ",0.06000000,0.00000000,0.00000000,0.00000000",
+     "",
+     "0.00",
+     ""
+    ]
+   }
+  },
+  {
+   "group": "TWSE-OpenAPI",
+   "name": "上市公司基本資料(產業別) t187ap03_L",
+   "url": "https://openapi.twse.com.tw/v1/opendata/t187ap03_L",
+   "ok": true,
+   "status": 200,
+   "contentType": "application/json",
+   "bytes": 1331152,
+   "sec": 0.21,
+   "shape": {
+    "type": "list",
+    "rows": 1098,
+    "keys": [
+     "出表日期",
+     "公司代號",
+     "公司名稱",
+     "公司簡稱",
+     "外國企業註冊地國",
+     "產業別",
+     "住址",
+     "營利事業統一編號",
+     "董事長",
+     "總經理",
+     "發言人",
+     "發言人職稱"
+    ],
+    "first": {
+     "出表日期": "1151204",
+     "公司代號": "1101",
+     "公司名稱": "臺灣水泥股份有限公司",
+     "公司簡稱": "台泥",
+     "外國企業註冊地國": "－ ",
+     "產業別": "01",
+     "住址": "台北市中山北路2段113號",
+     "營利事業統一編號": "11913502",
+     "董事長": "張安平",
+     "總經理": "程耀輝",
+     "發言人": "葉毓君",
+     "發言人職稱": "永續長",
+     "代理發言人": "賴家柔",
+     "總機電話": "(02)2531-7099",
+     "成立日期": "19501229",
+     "上市日期": "19620209",
+     "普通股每股面額": "新台幣                 10.0000元",
+     "實收資本額": "77231817420",
+     "私募股數": "0",
+     "特別股": "200000000",
+     "編制財務報表類型": "1",
+     "股票過戶機構": "中國信託商業銀行代理部",
+     "過戶電話": "66365566",
+     "過戶地址": "台北市重慶南路一段83號5樓",
+     "簽證會計師事務所": "勤業眾信聯合會計師事務所",
+     "簽證會計師1": "翁雅玲",
+     "簽證會計師2": "邵志明",
+     "英文簡稱": "TCC",
+     "英文通訊地址": "No.113, Sec.2, Zhongshan N. Rd.,Taipei City 104,Taiwan (R.O.C.)",
+     "傳真機號碼": "(02)2531-6529",
+     "電子郵件信箱": "finance@taiwancement.com",
+     "網址": "https://www.tccgroupholdings.com/tw/",
+     "已發行普通股數或TDR原股發行股數": "7523181742"
+    }
+   }
+  },
+  {
+   "group": "TWSE-OpenAPI",
+   "name": "上市個股日成交 STOCK_DAY_ALL",
+   "url": "https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL",
+   "ok": true,
+   "status": 200,
+   "contentType": "application/json",
+   "bytes": 322417,
+   "sec": 0.1,
+   "shape": {
+    "type": "list",
+    "rows": 1395,
+    "keys": [
+     "Date",
+     "Code",
+     "Name",
+     "TradeVolume",
+     "TradeValue",
+     "OpeningPrice",
+     "HighestPrice",
+     "LowestPrice",
+     "ClosingPrice",
+     "Change",
+     "Transaction"
+    ],
+    "first": {
+     "Date": "1151204",
+     "Code": "00400A",
+     "Name": "主動國泰動能高息",
+     "TradeVolume": "27977052",
+     "TradeValue": "341513829",
+     "OpeningPrice": "12.49",
+     "HighestPrice": "12.55",
+     "LowestPrice": "11.90",
+     "ClosingPrice": "11.91",
+     "Change": "-0.4100",
+     "Transaction": "7975"
+    }
+   }
+  },
+  {
+   "group": "TWSE-MIS",
+   "name": "即時報價 getStockInfo",
+   "url": "https://mis.twse.com.tw/stock/api/getStockInfo.jsp?ex_ch=tse_2330.tw|otc_8069.tw|tse_t00.tw",
+   "ok": true,
+   "status": 200,
+   "contentType": "application/json;charset=UTF-8",
+   "bytes": 1562,
+   "sec": 0.06,
+   "shape": {
+    "type": "object",
+    "keys": [
+     "msgArray",
+     "referer",
+     "userDelay",
+     "rtcode",
+     "queryTime",
+     "rtmessage"
+    ],
+    "stat": "OK",
+    "rows": 3,
+    "first": {
+     "c": "2330",
+     "n": "台積電",
+     "z": "-",
+     "y": "2260.0000",
+     "tlong": "1796461200000"
+    }
+   }
+  },
+  {
+   "group": "TPEx",
+   "name": "上櫃每日收盤 dailyQuotes",
+   "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQ?date=2026/12/04&response=json",
+   "ok": false,
+   "status": 200,
+   "contentType": "text/html",
+   "bytes": 9954,
+   "sec": 0.24,
+   "error": "解析失敗: Expecting value: line 1 column 1 (char 0)",
+   "head": "<!DOCTYPE html><html lang=\"zh-Hant-tw\"><head><title>404 - 證券櫃檯買賣中心</title><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=1, u"
+  },
+  {
+   "group": "TPEx",
+   "name": "上櫃個股單月日K tradingStock",
+   "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/tradingStock?code=8069&date=2026/12/01&response=json",
+   "ok": true,
+   "status": 200,
+   "contentType": "application/json;charset=UTF-8",
+   "bytes": 935,
+   "sec": 0.17,
+   "shape": {
+    "type": "object",
+    "keys": [
+     "tables",
+     "date",
+     "code",
+     "name",
+     "showListPriceNote",
+     "showListPriceLink",
+     "flagField",
+     "stat"
+    ],
+    "stat": "ok",
+    "tables": [
+     {
+      "title": "個股日成交資訊",
+      "fields": [
+       "日 期",
+       "成交張數",
+       "成交仟元",
+       "開盤",
+       "最高",
+       "最低",
+       "收盤",
+       "漲跌",
+       "筆數"
+      ],
+      "rows": 4
+     }
+    ]
+   }
+  },
+  {
+   "group": "TPEx",
+   "name": "上櫃三大法人個股 insti/dailyTrade",
+   "url": "https://www.tpex.org.tw/www/zh-tw/insti/dailyTrade?type=Daily&sect=EW&date=2026/12/04&response=json",
+   "ok": true,
+   "status": 200,
+   "contentType": "application/json;charset=UTF-8",
+   "bytes": 142931,
+   "sec": 0.44,
+   "shape": {
+    "type": "object",
+    "keys": [
+     "columnNum",
+     "tables",
+     "template",
+     "date",
+     "stat"
+    ],
+    "stat": "ok",
+    "tables": [
+     {
+      "title": "三大法人買賣明細資訊",
+      "fields": [
+       "代號",
+       "名稱",
+       "買進股數",
+       "賣出股數",
+       "買賣超股數",
+       "買進股數",
+       "賣出股數",
+       "買賣超股數",
+       "買進股數",
+       "賣出股數"
+      ],
+      "rows": 889
+     },
+     {
+      "title": null,
+      "fields": [],
+      "rows": 0
+     }
+    ]
+   }
+  },
+  {
+   "group": "TPEx",
+   "name": "上櫃三大法人金額 insti/summary",
+   "url": "https://www.tpex.org.tw/www/zh-tw/insti/summary?type=Daily&date=2026/12/04&response=json",
+   "ok": true,
+   "status": 200,
+   "contentType": "application/json;charset=UTF-8",
+   "bytes": 1843,
+   "sec": 0.05,
+   "shape": {
+    "type": "object",
+    "keys": [
+     "tables",
+     "template",
+     "date",
+     "stat"
+    ],
+    "stat": "ok",
+    "tables": [
+     {
+      "title": "三大法人買賣金額彙總表",
+      "fields": [
+       "單位名稱",
+       "買進金額(元)",
+       "賣出金額(元)",
+       "買賣超(元)"
+      ],
+      "rows": 8
+     }
+    ]
+   }
+  },
+  {
+   "group": "TPEx",
+   "name": "上櫃融資融券 margin/balance",
+   "url": "https://www.tpex.org.tw/www/zh-tw/margin/balance?date=2026/12/04&response=json",
+   "ok": true,
+   "status": 200,
+   "contentType": "application/json;charset=UTF-8",
+   "bytes": 107470,
+   "sec": 0.11,
+   "shape": {
+    "type": "object",
+    "keys": [
+     "date",
+     "tables",
+     "stat"
+    ],
+    "stat": "ok",
+    "tables": [
+     {
+      "title": "上櫃股票融資融券餘額",
+      "fields": [
+       "代號",
+       "名稱",
+       "前資餘額(張)",
+       "資買",
+       "資賣",
+       "現償",
+       "資餘額",
+       "資屬證金",
+       "資使用率(%)",
+       "資限額"
+      ],
+      "rows": 925
+     }
+    ]
+   }
+  },
+  {
+   "group": "TPEx",
+   "name": "櫃買指數 indexInfo",
+   "url": "https://www.tpex.org.tw/www/zh-tw/indexInfo/inx?date=2026/12/04&response=json",
+   "ok": true,
+   "status": 200,
+   "contentType": "application/json;charset=UTF-8",
+   "bytes": 444,
+   "sec": 0.04,
+   "shape": {
+    "type": "object",
+    "keys": [
+     "date",
+     "tables",
+     "stat"
+    ],
+    "stat": "ok",
+    "tables": [
+     {
+      "title": "櫃買指數(月查詢)",
+      "fields": [
+       "日期",
+       "開市",
+       "最高",
+       "最低",
+       "收市",
+       "漲/跌"
+      ],
+      "rows": 4
+     }
+    ]
+   }
+  },
+  {
+   "group": "TPEx-OpenAPI",
+   "name": "上櫃收盤 mainboard_daily_close_quotes",
+   "url": "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_quotes",
+   "ok": true,
+   "status": 200,
+   "contentType": "application/json",
+   "bytes": 5331299,
+   "sec": 0.55,
+   "shape": {
+    "type": "list",
+    "rows": 13719,
+    "keys": [
+     "Date",
+     "SecuritiesCompanyCode",
+     "CompanyName",
+     "Close",
+     "Change",
+     "Open",
+     "High",
+     "Low",
+     "Average",
+     "TradingShares",
+     "TransactionAmount",
+     "TransactionNumber"
+    ],
+    "first": {
+     "Date": "1151204",
+     "SecuritiesCompanyCode": "00411A",
+     "CompanyName": "主動統一前沿科技",
+     "Close": "9.11",
+     "Change": "-0.10 ",
+     "Open": "9.35",
+     "High": "9.49",
+     "Low": "9.11",
+     "Average": "9.28",
+     "TradingShares": "13288096",
+     "TransactionAmount": "123359304",
+     "TransactionNumber": "1100",
+     "LatestBidPrice": "9.11",
+     "LatesAskPrice": "9.12",
+     "Capitals": "490576000",
+     "NextReferencePrice": "9.11",
+     "NextLimitUp": "9999.95",
+     "NextLimitDown": "0.01"
+    }
+   }
+  },
+  {
+   "group": "TPEx-OpenAPI",
+   "name": "上櫃公司基本資料 mopsfin_t187ap03_O",
+   "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O",
+   "ok": true,
+   "status": 200,
+   "contentType": "application/json",
+   "bytes": 1083066,
+   "sec": 0.17,
+   "shape": {
+    "type": "list",
+    "rows": 900,
+    "keys": [
+     "Date",
+     "SecuritiesCompanyCode",
+     "CompanyName",
+     "CompanyAbbreviation",
+     "Registration",
+     "SecuritiesIndustryCode",
+     "Address",
+     "UnifiedBusinessNo.",
+     "Chairman",
+     "GeneralManager",
+     "Spokesman",
+     "TitleOfSpokesman"
+    ],
+    "first": {
+     "Date": "1151205",
+     "SecuritiesCompanyCode": "1240",
+     "CompanyName": "茂生農經股份有限公司",
+     "CompanyAbbreviation": "茂生農經",
+     "Registration": "－ ",
+     "SecuritiesIndustryCode": "33",
+     "Address": "2F.,No.30,Sec. 1,Heping W.Rd.,Zhongzheng Dist.,Taipei City 100028TAIPEI,TAIWAN(R.O.C)",
+     "UnifiedBusinessNo.": "18795706",
+     "Chairman": "吳清德",
+     "GeneralManager": "吳清德",
+     "Spokesman": "林信鴻",
+     "TitleOfSpokesman": "公司治理主管",
+     "DeputySpokesperson": "邱紹齊",
+     "Telephone": "02-23671162",
+     "DateOfIncorporation": "19670218",
+     "DateOfListing": "20180808",
+     "ParValueOfCommonStock": "新台幣                 10.0000元",
+     "Paidin.Capital.NTDollars": "464439920",
+     "PrivateStock.shares": "0",
+     "PreferredStock.shares": "0",
+     "PreparationOfFinancialReportType": "1",
+     "StockTransferAgent": "元大證券股份有限公司股務代理部",
+     "StockTransferAgentTelephone": "02-2586-5859",
+     "StockTransferAgentAddress": "106045台北市大安區敦化南路二段67號地下1樓",
+     "AccountingFirm": "勤業眾信聯合會計師事務所",
+     "CPA.CharteredPublicAccountant.First": "陳重成",
+     "CPA.CharteredPublicAccountant.Second": "洪偉倫",
+     "Symbol": "MORNSUN　",
+     "Fax": "02-23640694",
+     "EmailAddress": "bedford@morn-sun.com.tw",
+     "WebAddress": "https://www.morn-sun.com.tw/　",
+     "IssueShares": "46443992"
+    }
+   }
+  },
+  {
+   "group": "TAIFEX-OpenAPI",
+   "name": "期貨三大法人(依商品)",
+   "url": "https://openapi.taifex.com.tw/v1/MarketDataOfMajorInstitutionalTradersDetailsOfFuturesContractsBytheDate",
+   "ok": true,
+   "status": 200,
+   "contentType": "application/octet-stream",
+   "bytes": 34060,
+   "sec": 0.07,
+   "shape": {
+    "type": "list",
+    "rows": 66,
+    "keys": [
+     "Date",
+     "ContractCode",
+     "Item",
+     "TradingVolume(Long)",
+     "TradingValue(Long)(Thousands)",
+     "TradingVolume(Short)",
+     "TradingValue(Short)(Thousands)",
+     "TradingVolume(Net)",
+     "TradingValue(Net)(Thousands)",
+     "OpenInterest(Long)",
+     "ContractValueofOpenInterest(Long)(Thousands)",
+     "OpenInterest(Short)"
+    ],
+    "first": {
+     "Date": "20261204",
+     "ContractCode": "臺股期貨",
+     "Item": "自營商",
+     "TradingVolume(Long)": "5854",
+     "TradingValue(Long)(Thousands)": "48558321",
+     "TradingVolume(Short)": "3738",
+     "TradingValue(Short)(Thousands)": "31110826",
+     "TradingVolume(Net)": "2116",
+     "TradingValue(Net)(Thousands)": "17447495",
+     "OpenInterest(Long)": "3431",
+     "ContractValueofOpenInterest(Long)(Thousands)": "27934327",
+     "OpenInterest(Short)": "5397",
+     "ContractValueofOpenInterest(Short)(Thousands)": "43938696",
+     "OpenInterest(Net)": "-1966",
+     "ContractValueofOpenInterest(Net)(Thousands)": "-16004369"
+    }
+   }
+  },
+  {
+   "group": "TAIFEX-OpenAPI",
+   "name": "期貨每日行情",
+   "url": "https://openapi.taifex.com.tw/v1/DailyMarketReportFut",
+   "ok": true,
+   "status": 200,
+   "contentType": "application/octet-stream",
+   "bytes": 834845,
+   "sec": 0.12,
+   "shape": {
+    "type": "list",
+    "rows": 2215,
+    "keys": [
+     "Date",
+     "Contract",
+     "ContractMonth(Week)",
+     "Open",
+     "High",
+     "Low",
+     "Last",
+     "Change",
+     "%",
+     "Volume",
+     "SettlementPrice",
+     "OpenInterest"
+    ],
+    "first": {
+     "Date": "20261204",
+     "Contract": "ZFF",
+     "ContractMonth(Week)": "202612",
+     "Open": "3242",
+     "High": "3249.8",
+     "Low": "3153.8",
+     "Last": "3162",
+     "Change": "-68.2",
+     "%": "-2.11%",
+     "Volume": "261",
+     "SettlementPrice": "3164.8",
+     "OpenInterest": "428",
+     "BestBid": "3152.2",
+     "BestAsk": "3169.6",
+     "HistoricalHigh": "3784.8",
+     "HistoricalLow": "3033",
+     "TradingHalt": "",
+     "TradingSession": "一般",
+     "Volume(ExecutionsAmongSpreadOrderAndSingleOrderOnly)": ""
+    }
+   }
+  },
+  {
+   "group": "TAIFEX",
+   "name": "期貨三大法人 CSV 下載",
+   "url": "https://www.taifex.com.tw/cht/3/futContractsDateDown?queryStartDate=2026/12/04&queryEndDate=2026/12/04&commodityId=TXF",
+   "ok": true,
+   "status": 200,
+   "contentType": "text/html;charset=MS950",
+   "bytes": 623,
+   "sec": 0.12,
+   "shape": {
+    "rows": 4,
+    "header": [
+     "日期",
+     "商品名稱",
+     "身份別",
+     "多方交易口數",
+     "多方交易契約金額(千元)",
+     "空方交易口數",
+     "空方交易契約金額(千元)",
+     "多空交易口數淨額"
+    ],
+    "first": [
+     "2026/12/04",
+     "臺股期貨",
+     "自營商",
+     "5854",
+     "48558321",
+     "3738",
+     "31110826",
+     "2116"
+    ]
+   }
+  }
+ ]
+}
