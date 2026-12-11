@@ -13,7 +13,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="台股看盤">
   <!-- APP_VERSION：每次更新程式就改這個數字，瀏覽器就會重新下載，不會用到舊快取 -->
-  <script>window.APP_VERSION = '8.0'; document.write('<link rel="stylesheet" href="css/app.css?v=' + window.APP_VERSION + '">');</script>
+  <script>window.APP_VERSION = '8.1'; document.write('<link rel="stylesheet" href="css/app.css?v=' + window.APP_VERSION + '">');</script>
 </head>
 <body class="theme-dark">
   <div id="app">
@@ -46,7 +46,7 @@
       // 共用元件
       'js/components/modal.js', 'js/components/chart-theme.js', 'js/components/history-modal.js',
       'js/components/intraday-modal.js', 'js/components/rank-table.js', 'js/components/kline-chart.js',
-      'js/components/settings-panel.js', 'js/components/date-pick.js', 'js/components/stock-extra.js',
+      'js/components/settings-panel.js', 'js/components/date-pick.js', 'js/components/stock-extra.js', 'js/components/backup.js',
       // 啟動：讀 pages/manifest.json 與 indicators/manifest.json，再載入各頁面與指標檔
       'js/core/app.js',
     ].forEach(f => document.write('<script src="' + f + '?v=' + window.APP_VERSION + '"><\/script>'));

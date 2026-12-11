@@ -1,4 +1,4 @@
-/* 自選頁：4 組清單（可改名）、加入／刪除／排序、複製與匯入代號、收盤價／今日籌碼切換 */
+/* 自選頁：4 組清單（可改名）、加入／刪除／排序、複製與匯入代號、匯出／匯入 JSON、收盤價／今日籌碼切換 */
 (function () {
   const { h, num, signed, pct, updown } = U;
 
@@ -88,6 +88,8 @@
         h('div.page-tools', [
           h('button.btn.btn-sm', { onclick: copyCodes }, '📋 複製代號'),
           h('button.btn.btn-sm', { onclick: importCodes }, '📥 匯入代號'),
+          h('button.btn.btn-sm', { onclick: () => Backup.exportDialog() }, '💾 匯出 JSON'),
+          h('button.btn.btn-sm', { onclick: () => Backup.importDialog(byCode) }, '📂 匯入 JSON'),
         ]),
       ]));
 
@@ -247,7 +249,7 @@
         bodyEl.appendChild(ctx.layout === 'mobile' ? paintCards(rows) : paintTable(rows));
       }
       paint();
-      el.appendChild(h('p.note', '※ 報價為每日收盤後更新的官方資料（不是盤中即時價）。自選清單存在這台電腦的瀏覽器裡；換電腦可用「複製代號／匯入代號」搬過去。'));
+      el.appendChild(h('p.note', '※ 報價為每日收盤後更新的官方資料（不是盤中即時價）。自選清單存在這台電腦的瀏覽器裡；換電腦可用「複製代號／匯入代號」，或「💾 匯出 JSON／📂 匯入 JSON」（可連同策略、指標參數一起）搬過去。'));
       this._off = U.bus.on('watch:changed', paint);
     },
 
