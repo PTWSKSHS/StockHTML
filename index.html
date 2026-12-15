@@ -5,23 +5,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>台股看盤</title>
   <!-- 讓手機可以「安裝」成 App（主畫面圖示、全螢幕開啟） -->
-  <link rel="manifest" href="manifest.webmanifest">
+  <!-- 同一份檔案也是 genie.html（發佈時複製一份）：網址是 genie.html 就切成 StockHTML-GENIE 版（自選頁多「進出場」欄） -->
+  <script>
+    window.GENIE = /genie\.html$/i.test(location.pathname);
+    (function (g) {
+      var ic = g ? 'icons/genie-' : 'icons/';
+      document.write('<link rel="manifest" href="' + (g ? 'genie.webmanifest' : 'manifest.webmanifest') + '">'
+        + '<link rel="icon" type="image/png" href="' + ic + 'favicon-32.png">'
+        + '<link rel="apple-touch-icon" href="' + ic + 'apple-touch-icon.png">'
+        + '<meta name="apple-mobile-web-app-title" content="' + (g ? 'GENIE' : '台股看盤') + '">');
+      if (g) document.title = 'StockHTML-GENIE';
+    })(window.GENIE);
+  </script>
   <meta name="theme-color" content="#0b1220">
-  <link rel="icon" type="image/png" href="icons/favicon-32.png">
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="台股看盤">
   <!-- APP_VERSION：每次更新程式就改這個數字，瀏覽器就會重新下載，不會用到舊快取 -->
-  <script>window.APP_VERSION = '8.2'; document.write('<link rel="stylesheet" href="css/app.css?v=' + window.APP_VERSION + '">');</script>
+  <script>window.APP_VERSION = '8.3'; document.write('<link rel="stylesheet" href="css/app.css?v=' + window.APP_VERSION + '">');</script>
 </head>
 <body class="theme-dark">
   <div id="app">
     <header class="topbar">
       <div class="brand">
-        <h1>台股看盤</h1>
+        <h1 id="brand-name">台股看盤</h1>
         <p class="sub">上市＋上櫃｜紅漲綠跌｜<span id="data-mode"></span></p>
       </div>
+      <script>if (window.GENIE) { document.getElementById('brand-name').innerHTML = '🧞 StockHTML-<b class="genie-tag">GENIE</b>'; document.body.classList.add('genie'); }</script>
       <div class="top-actions">
         <button class="btn btn-ghost" id="btn-theme" title="切換深色／淺色">🌙</button>
         <button class="btn btn-ghost" id="btn-settings" title="設定">⚙ 設定</button>
@@ -42,7 +51,7 @@
     [
       // 核心（一般情況下不需要修改）
       'js/core/util.js', 'js/core/store.js', 'js/core/data.js', 'js/core/ta.js',
-      'js/core/indicator-engine.js', 'js/core/screener-engine.js', 'js/core/registry.js', 'js/core/watch.js', 'js/core/stance.js',
+      'js/core/indicator-engine.js', 'js/core/screener-engine.js', 'js/core/registry.js', 'js/core/watch.js', 'js/core/stance.js', 'js/core/genie.js',
       // 共用元件
       'js/components/modal.js', 'js/components/chart-theme.js', 'js/components/history-modal.js',
       'js/components/intraday-modal.js', 'js/components/rank-table.js', 'js/components/draw-layer.js', 'js/components/kline-chart.js',

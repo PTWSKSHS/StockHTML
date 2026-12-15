@@ -68,6 +68,9 @@ jobs:
           git commit -q -m "資料 $(date '+%Y-%m-%d %H:%M')"
           git push -f origin latest:data
 
+      - name: 產生 GENIE 版（genie.html 就是 index.html 的複本，網址不同就切換）
+        run: cp index.html genie.html
+
       - name: 準備網站檔案
         uses: actions/upload-pages-artifact@v3
         with:

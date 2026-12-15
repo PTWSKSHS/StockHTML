@@ -145,10 +145,34 @@
       };
 
       // 指標多空：每檔讀自己的日 K 算一次（存起來，重畫不重算），點一下開完整說明
+      const klineMemo = new Map();
+      const getBars = code => {
+        if (!klineMemo.has(code)) klineMemo.set(code, Data.kline(code).then(k => k.bars).catch(() => null));
+        return klineMemo.get(code);
+      };
       const stanceMemo = new Map();
       const getStance = code => {
-        if (!stanceMemo.has(code)) stanceMemo.set(code, Data.kline(code).then(k => Stance.compute(k.bars)).catch(() => null));
+        if (!stanceMemo.has(code)) stanceMemo.set(code, getBars(code).then(b => (b ? Stance.compute(b) : null)));
         return stanceMemo.get(code);
+      };
+      // GENIE 版才有：最後一欄「買進／賣出」（規則 A：60／120 日均線），點一下看這檔的回測
+      const GENIE = !!window.GENIE && !!window.Genie;
+      const genieMemo = new Map();
+      const getGenie = code => {
+        if (!genieMemo.has(code)) genieMemo.set(code, getBars(code).then(b => Genie.compute(b)));
+        return genieMemo.get(code);
+      };
+      const genieCell = (sel, r) => {
+        const cell = h(sel, { title: '點一下看這檔的訊號說明與回測', onclick: async e => {
+          e.stopPropagation();
+          const g = await getGenie(r.code);
+          Modal.open({ title: `${r.code} ${r.s ? r.s.name : ''}｜GENIE 進出場`, wide: true, body: [
+            Genie.detail(g, `${r.code} ${r.s ? r.s.name : ''}`),
+            h('div.sg-actions', [h('button.btn.btn-primary', { onclick: () => { Modal.closeAll(); ctx.navigate('stock', { code: r.code }); } }, '看 K 線')]),
+          ] });
+        } }, h('span.muted', '…'));
+        getGenie(r.code).then(g => { cell.innerHTML = ''; cell.appendChild(Genie.badge(g)); });
+        return cell;
       };
       const stanceCell = (sel, r) => {
         const cell = h(sel, { title: '點一下看各指標的說明', onclick: async e => {
@@ -174,6 +198,7 @@
           ...cols.map(c => th(c.label, c.key)),
           view === 'price' ? h('th', { title: '各技術指標現在偏多還是偏空，點格子看完整說明' }, '指標多空') : null,
           h('th', custom ? '排序／刪除' : h('a.link', { onclick: () => { sort.key = null; Store.save(); paint(); } }, '回自訂順序')),
+          GENIE ? h('th.gn-th', { title: '規則 A：60 日線在 120 日線上方＝買進／持有，下方＝賣出／空手（只做多）。點格子看回測。' }, '🧞 進出場') : null,
         ]);
         const n = rows.length;
         const tbody = rows.map((r, k) => h('tr', [
@@ -187,6 +212,7 @@
             custom ? h('button.btn.btn-xs', { disabled: k === n - 1, onclick: () => Watch.move(r.code, 1), title: '下移' }, '↓') : null,
             h('button.btn.btn-xs', { onclick: () => Watch.remove(r.code), title: '從清單刪除' }, '✕'),
           ]),
+          GENIE ? genieCell('td.gn-cell', r) : null,
         ]));
         return h('div.table-wrap', h('table.tbl.watch-tbl', [h('thead', thead), h('tbody', tbody)]));
       };
@@ -201,7 +227,7 @@
         const n = rows.length;
         return h('div', [chips, h('div.wcards', rows.map((r, k) => h('div.wcard', [
           h('div.wc-main', { onclick: () => ctx.navigate('stock', { code: r.code }) }, [
-            h('div.wc-name', [h('b', r.s ? r.s.name : r.code), h('span.cd', r.code)]),
+            h('div.wc-name', [h('b', r.s ? r.s.name : r.code), h('span.cd', r.code), GENIE ? genieCell('span.gn-cell', r) : null]),
             view === 'chip'
               ? h('div.wc-px', [h('span.muted', '法人'), h('b.' + updown(r.v.instTotal), r.v.instTotal != null ? signed(r.v.instTotal) + ' 張' : '—')])
               : h('div.wc-px', [h('b.' + updown(r.q.chg), r.q.c != null ? num(r.q.c, 2) : '—'), h('span.' + updown(r.q.chg), r.q.pct != null ? pct(r.q.pct) : '')]),

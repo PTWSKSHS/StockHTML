@@ -5,3 +5,6 @@ reference/
 .claude/
 __pycache__/
 *.pyc
+
+# genie.html 是 index.html 的複本，發佈時自動產生
+genie.html

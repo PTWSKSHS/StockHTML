@@ -670,3 +670,25 @@ body.layout-mobile .top-pages .tx { display: none; }
 .gd-where { font-size: 12px; }
 .gd-bt { background: var(--panel-2); border-radius: 8px; padding: 8px 10px; margin: 10px 0; font-size: 13px; line-height: 1.6; }
 .gd-tbl td.wrap { min-width: 160px; }
+
+/* ===== StockHTML-GENIE（自用版） ===== */
+body.genie .genie-tag { color: #c084fc; }
+.gn-th { color: #c084fc !important; }
+.gn-cell { cursor: pointer; }
+td.gn-cell { text-align: center; }
+.gn-badge { display: inline-flex; flex-direction: column; align-items: center; line-height: 1.15; padding: 3px 9px; border-radius: 8px; border: 1px solid var(--border); min-width: 64px; }
+.gn-badge b { font-size: 14px; }
+.gn-badge small { font-size: 11px; font-weight: 500; opacity: .85; white-space: nowrap; }
+.gn-badge.buy { color: var(--up); background: var(--up-bg); border-color: var(--up); }
+.gn-badge.sell { color: var(--down); background: var(--down-bg); border-color: var(--down); }
+.gn-badge.today { box-shadow: 0 0 0 2px #facc15; }
+.gn-badge.today small { color: #facc15; opacity: 1; font-weight: 700; }
+.gn-badge.na { color: var(--muted); }
+.wc-name { flex-wrap: wrap; }
+.wc-name .gn-cell { flex-basis: 100%; margin-top: 3px; }
+.wc-name .gn-badge { flex-direction: row; gap: 4px; min-width: 0; padding: 1px 7px; }
+.gn-head { display: flex; gap: 12px; align-items: center; margin-bottom: 6px; }
+.gn-detail h4 { margin: 14px 0 6px; }
+.gn-stats { grid-template-columns: repeat(4, 1fr); }
+.gn-tbl tr.gn-open td { background: var(--accent-bg); }
+body.layout-mobile .gn-stats { grid-template-columns: 1fr 1fr; }
