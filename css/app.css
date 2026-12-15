@@ -172,6 +172,38 @@ button, input, select { font: inherit; color: inherit; }
 .kchart { position: relative; }
 .kchart-canvas { width: 100%; }
 .kchart-legends { position: absolute; inset: 0; pointer-events: none; }
+/* 畫圖工具 */
+.kchart-drawbar { margin: 0 0 6px; }
+.draw-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.draw-bar .draw-tools, .draw-bar .draw-clear { display: none; }
+.draw-bar.open .draw-tools { display: flex; gap: 4px; }
+.draw-bar.open .draw-clear { display: inline-block; }
+.dt-btn { min-width: 34px; height: 30px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel-2); color: var(--text); font-size: 15px; cursor: pointer; }
+.dt-btn.on { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); }
+.draw-props { display: none; flex-wrap: wrap; align-items: center; gap: 6px; width: 100%; padding: 6px 8px; border: 1px solid var(--border); border-radius: 10px; background: var(--panel-2); }
+.draw-bar.has-sel .draw-props { display: flex; }
+.dp-name { font-weight: 700; font-size: 13px; }
+.dp-sw { display: flex; gap: 3px; }
+.dp-sw .sw { width: 20px; height: 20px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; padding: 0; }
+.dp-sw .sw.on { border-color: var(--text); }
+.dp-color { width: 30px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.draw-props .dp-sel { height: 28px; padding: 0 6px; font-size: 13px; width: auto; flex: 0 0 auto; min-width: 0; }
+.dp-chk { display: flex; align-items: center; gap: 4px; font-size: 13px; }
+.dp-del { margin-left: auto; }
+.draw-svg { position: absolute; left: 0; top: 0; pointer-events: none; overflow: hidden; z-index: 3; }
+.draw-svg.dragging { pointer-events: all; touch-action: none; }
+.draw-svg.drawing { pointer-events: all; cursor: crosshair; touch-action: none; }
+.draw-svg .dshape { cursor: move; }
+.draw-svg .dshape .hit { stroke: transparent; stroke-width: 16; pointer-events: stroke; touch-action: none; }
+.draw-svg .dshape .body, .draw-svg .dshape .dtext-bg { pointer-events: all; touch-action: none; }
+.draw-svg .dshape line:not(.hit), .draw-svg .dlabel { pointer-events: none; }
+.draw-svg .dlabel { font-size: 12px; font-weight: 600; paint-order: stroke; stroke: var(--panel); stroke-width: 3px; }
+.draw-svg .dtext-bg { fill: rgba(11,18,32,.55); }
+body.theme-light .draw-svg .dtext-bg { fill: rgba(255,255,255,.7); }
+.draw-svg .hhit { fill: transparent; pointer-events: all; cursor: grab; touch-action: none; }
+.draw-svg .handle { fill: var(--panel); stroke-width: 2; pointer-events: none; }
+.draw-svg.drawing .dshape { pointer-events: none; }
+.draw-svg.drawing .dshape * { pointer-events: none; }
 .kleg { position: absolute; left: 8px; right: 80px; font-size: 12px; line-height: 1.55; color: var(--text-2); text-shadow: 0 0 3px var(--panel), 0 0 3px var(--panel); }
 .kleg .row { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .kleg .d { color: var(--text); margin-right: 4px; }

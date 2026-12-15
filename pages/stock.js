@@ -109,7 +109,7 @@
         }, l)));
       };
       renderSeg(); renderChips();
-      chart = KlineChart.create(chartBox, { bars: barsFor(iv), decimals: 2 });
+      chart = KlineChart.create(chartBox, { bars: barsFor(iv), decimals: 2, drawKey: code });
       this._offs = [U.bus.on('indicators:changed', renderChips), U.bus.on('watch:changed', paintStar)];
     },
 

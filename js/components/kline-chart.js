@@ -1,6 +1,7 @@
 /* K 線圖元件：主圖（K 棒＋疊加指標＋標記）、成交量、各副圖指標
    全部畫在同一個圖表的不同「窗格（pane）」，所以時間軸縮放、十字準星天生同步。
-   KlineChart.create(container, { bars, decimals, title }) → { setBars(bars), rebuild(), destroy() }
+   KlineChart.create(container, { bars, decimals, title, drawKey }) → { setBars(bars), rebuild(), destroy() }
+   drawKey：有給（例如股票代號）就開啟畫圖工具，畫的東西依這個代號存檔
    bars 格式：[{ t:'2026-12-04', o, h, l, c, v }]（由舊到新） */
 (function () {
   'use strict';
@@ -28,9 +29,16 @@
     const chartEl = h('div.kchart-canvas');
     const legendLayer = h('div.kchart-legends');
     wrap.append(chartEl, legendLayer);
+    const drawBar = o.drawKey ? h('div.kchart-drawbar') : null;
+    if (drawBar) container.appendChild(drawBar);
     container.appendChild(wrap);
 
-    let chart = null, bars = o.bars || [], panes = [], hoverIdx = null, ro = null;
+    let chart = null, candleS = null, bars = o.bars || [], panes = [], hoverIdx = null, ro = null;
+    // 週線判斷：相鄰 K 棒平均間隔 5 天以上
+    const isWeekly = () => bars.length > 3 && (Date.parse(bars[bars.length - 1].t) - Date.parse(bars[0].t)) / (bars.length - 1) > 4 * 86400000;
+    const draw = o.drawKey && window.DrawLayer
+      ? DrawLayer.attach({ wrap, chartEl, barHost: drawBar, key: o.drawKey, get: () => (chart ? { chart, candle: candleS, bars, weekly: isWeekly() } : null) })
+      : null;
 
     function heightFor(nSub) {
       const m = App.layout === 'mobile';
@@ -59,6 +67,7 @@
         wickUpColor: col.up, wickDownColor: col.down, priceFormat: pf,
       }, 0);
       candle.setData(bars.map(b => ({ time: b.t, open: b.o, high: b.h, low: b.l, close: b.c })));
+      candleS = candle;
       panes.push({ index: 0, items: [{ kind: 'ohlc' }] });
 
       // 窗格 1：成交量
@@ -131,6 +140,7 @@
       ro = new ResizeObserver(() => requestAnimationFrame(renderLegends));
       ro.observe(chartEl);
       requestAnimationFrame(renderLegends);
+      if (draw) draw.redraw();
     }
 
     // 每個窗格左上角的數值說明（滑鼠移到哪一根就顯示哪一根）
@@ -177,7 +187,7 @@
     return {
       setBars(nb) { bars = nb; hoverIdx = null; if (chart) { chart.remove(); chart = null; } build(); },
       rebuild: build,
-      destroy() { off(); if (ro) ro.disconnect(); if (chart) chart.remove(); chart = null; wrap.remove(); },
+      destroy() { off(); if (draw) draw.destroy(); if (ro) ro.disconnect(); if (chart) chart.remove(); chart = null; wrap.remove(); if (drawBar) drawBar.remove(); },
     };
   }
 
