@@ -3,6 +3,7 @@
   "files": [
     { "file": "chip.js",  "enabled": true },
     { "file": "tech.js",  "enabled": true },
-    { "file": "radar.js", "enabled": true }
+    { "file": "radar.js", "enabled": true },
+    { "file": "revenue.js", "enabled": true }
   ]
 }

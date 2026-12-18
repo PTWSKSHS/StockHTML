@@ -18,6 +18,30 @@ def last_snaps(sub, n):
     return [read_json(os.path.relpath(f, DATA)) for f in files]
 
 
+def revenue_yoy():
+    """每檔股票最近 3 個「已公布」月份的營收年增率（%，新→舊）與最新月份。
+    月營收是陸續公布的（每月 10 日前），所以每檔各自往回找，要求 3 個月連續。"""
+    files = sorted(glob.glob(os.path.join(DATA, 'fund', 'revenue', '*.json')))[-5:]
+    months = [read_json(os.path.relpath(f, DATA)) for f in files][::-1]   # 新→舊
+    out = {}
+    codes = set().union(*[m['d'].keys() for m in months]) if months else set()
+    for code in codes:
+        got = []
+        for k, m in enumerate(months):
+            r = m['d'].get(code)
+            if r and r[0] is not None and r[2]:
+                if got and got[-1][2] != k - 1:
+                    break                      # 不連續
+                got.append((m['ym'], round((r[0] / r[2] - 1) * 100, 1), k))
+            elif got:
+                break
+            if len(got) == 3:
+                break
+        if len(got) == 3:
+            out[code] = [got[0][0], [g[1] for g in got]]
+    return out
+
+
 def build():
     days = last_snaps('daily', PRICE_DAYS)
     chips = last_snaps('chips', CHIP_DAYS)
@@ -42,6 +66,7 @@ def build():
             for code, name, fP, fT, fL, sP, sT in chips[-1]['marginStocks'][mk]:
                 fin_today[code] = fT - fP
 
+    rev = revenue_yoy()
     stocks = []
     for mk, mcode in (('twse', 'T'), ('tpex', 'O')):
         for code, name, o, h, l, c, chg, shares, amount in latest[mk]:
@@ -56,12 +81,12 @@ def build():
             fs = [ii[i][0] if i in ii else None for i in range(len(chips))]
             ts = [ii[i][1] if i in ii else None for i in range(len(chips))]
             ds = [ii[i][2] if i in ii else None for i in range(len(chips))]
-            stocks.append([code, name, mcode, *cols, chg, pct, round(amount / 1e8, 2), fs, ts, ds, fin_today.get(code)])
+            stocks.append([code, name, mcode, *cols, chg, pct, round(amount / 1e8, 2), fs, ts, ds, fin_today.get(code), rev.get(code)])
     out = {
         'date': latest['date'], 'chipDate': chips[-1]['date'] if chips else None,
         'dates': dates, 'chipDates': [s['date'] for s in chips],
         'fields': ['code', 'name', 'mkt(T=上市,O=上櫃)', 'high[]', 'low[]', 'close[]', 'vol[](張)', 'chg', 'pct', 'amt(億)',
-                   'foreign[](張)', 'trust[](張)', 'dealer[](張)', 'finChg(張)'],
+                   'foreign[](張)', 'trust[](張)', 'dealer[](張)', 'finChg(張)', 'rev[最新年月, 近3月營收年增率%(新→舊)]'],
         'stocks': stocks,
     }
     write_json('screener/dataset.json', out)

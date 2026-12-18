@@ -95,6 +95,17 @@
         const d = ScreenerEngine.get(st.chip) || list[0]; if (!d) return;
         const r = res(d.id);
         const items = pool().filter(s => r.has(s.code)).sort((a, b) => (r.get(b.code).value - r.get(a.code).value) || (Math.abs(r.get(b.code).sum || 0) - Math.abs(r.get(a.code).sum || 0)));
+        if (d.id === 'revenueSurge') {
+          noteEl.textContent = `※ 月營收（各公司最新已公布月份）＋法人盤後資料（${D(ds.chipDate)}）。回測：平均略勝大盤，但多數個股仍輸大盤，只適合縮小觀察名單，不是買進訊號。`;
+          renderList(items, {
+            summary: `「${d.name}」共 ${items.length} 檔（依近 3 個月營收年增率的中間值排序）`,
+            cols: [
+              { label: '營收年增(近3月)', cell: s => { const x = r.get(s.code); return h('div.scr-v', [h('b.up', pct(x.yoy[0], 0)), h('span.muted', `${x.ym.slice(5)}月｜${x.yoy[1].toFixed(0)}%、${x.yoy[2].toFixed(0)}%`)]); } },
+              { label: '外資買超', cell: s => { const x = r.get(s.code); return h('div.scr-v', [h('b.' + updown(x.fSum), signed(x.fSum)), h('span.muted', `${x.n}日 佔量 ${x.fRatio.toFixed(1)}%`)]); } },
+            ],
+          });
+          return;
+        }
         renderList(items, {
           summary: `「${d.name}」共 ${items.length} 檔（依連續天數、累計張數排序）`,
           cols: [

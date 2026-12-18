@@ -62,14 +62,16 @@
   }
 
   /* ---------- 資料集 → 每檔股票物件 ---------- */
-  // dataset.stocks 每列：[code, name, mkt, high[], low[], close[], vol[], chg, pct, amt, foreign[], trust[], dealer[], finChg]
+  // dataset.stocks 每列：[code, name, mkt, high[], low[], close[], vol[], chg, pct, amt, foreign[], trust[], dealer[], finChg, rev]
+  //   rev＝[最新營收年月 'YYYY-MM', [近 3 個月營收年增率 %（新→舊）]] 或 null
   function makeStock(r) {
-    const [code, name, mkt, high, low, close, vol, chg, pct, amt, foreign, trust, dealer, finChg] = r;
+    const [code, name, mkt, high, low, close, vol, chg, pct, amt, foreign, trust, dealer, finChg, rev] = r;
     const n = close.length - 1;
     const s = {
       code, name, market: mkt === 'O' ? 'TPEx' : 'TWSE', isEtf: code.startsWith('00'),
       isCommon: /^[1-9]\d{3}$/.test(code),          // 一般股票（排除 ETF、特別股、存託憑證…）
       high, low, close, vol, chg, pct, amt, foreign, trust, dealer, finChg,
+      revYm: rev ? rev[0] : null, revYoy: rev ? rev[1] : null,
       c: close[n], v: vol[n], traded: close[n] != null,
       cache: {},
     };
