@@ -8,3 +8,5 @@ __pycache__/
 
 # genie.html 是 index.html 的複本，發佈時自動產生
 genie.html
+# 研究用的大量歷史資料（只在本機）
+research/
