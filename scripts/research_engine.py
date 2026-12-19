@@ -54,7 +54,7 @@ def build():
                 elif chg is not None:
                     ref = round(cc - chg, 4)
                     f = ref / pc if pc else 1
-                    if abs(f - 1) > 0.002 and 0.2 < f < 5:
+                    if abs(f - 1) > 0.002 and 0.01 < f < 100:
                         factors.append((i, f))
                 elif oo and (oo / pc < 0.6 or oo / pc > 1.6):
                     factors.append((i, oo / pc))
