@@ -21,8 +21,11 @@ def twse(d):
     if j.get('stat') != 'OK' or not j.get('data'):
         return None
     f = j['fields']
-    i1 = f.index('外陸資買賣超股數(不含外資自營商)'); i2 = f.index('外資自營商買賣超股數')
     it = f.index('投信買賣超股數'); idl = f.index('自營商買賣超股數')
+    if '外資買賣超股數' in f:                       # 2017 年以前的格式（外資只有一欄）
+        i1 = f.index('外資買賣超股數')
+        return {r[0].strip(): [n0(r[i1]), n0(r[it]), n0(r[idl])] for r in j['data']}
+    i1 = f.index('外陸資買賣超股數(不含外資自營商)'); i2 = f.index('外資自營商買賣超股數')
     return {r[0].strip(): [n0(r[i1]) + n0(r[i2]), n0(r[it]), n0(r[idl])] for r in j['data']}
 
 
@@ -34,7 +37,10 @@ def tpex(d):
     got = str(j.get('date') or '').replace('/', '')
     if got and got != f'{d:%Y%m%d}':
         return None
-    return {r[0].strip(): [n0(r[10]), n0(r[13]), n0(r[22])] for r in t[0]['data']}
+    rows = t[0]['data']
+    if rows and len(rows[0]) < 20:                  # 2017 年以前的格式：外資淨買、投信淨買、自營淨買
+        return {r[0].strip(): [n0(r[4]), n0(r[7]), n0(r[8])] for r in rows}
+    return {r[0].strip(): [n0(r[10]), n0(r[13]), n0(r[22])] for r in rows}
 
 
 def main():
