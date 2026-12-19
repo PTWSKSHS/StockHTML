@@ -118,6 +118,7 @@
         const d = s.jobs && s.jobs.daily && s.jobs.daily.dataDate;
         document.getElementById('data-mode').textContent = d ? `資料日期 ${d.replace(/-/g, '/')}` : '尚無資料';
       }).catch(() => { document.getElementById('data-mode').textContent = '尚無資料（請先執行 Python 更新）'; });
+      pm.pages = pm.pages.filter(p => !p.genie || window.GENIE);   // genie＝true 的頁面只有 GENIE 版有
       Pages.setManifest(pm.pages);
       IndicatorEngine.setManifest(im.indicators);
       ScreenerEngine.setManifest(sm.files);

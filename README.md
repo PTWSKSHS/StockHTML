@@ -243,3 +243,9 @@ python scripts/backtest_signals.py      # 約 1～3 分鐘，結果存 data/back
 
 這個條件來自 `scripts/research_chip_rev.py` 的回測（2021～2026）：符合條件的股票，60 天後平均比隨便挑多約 1～2%。但中位數還是負的，大多數個股仍然輸大盤，所以只適合用來縮小觀察名單，**不是買進訊號**。
 StockHTML 和 StockHTML-GENIE 共用這個條件。
+
+## GENIE 模擬交易（pages/paper.js、scripts/paper_trade.py）
+- 只在 genie.html 出現（pages/manifest.json 寫 `"genie": true`）。
+- 每天盤後 update_all.py 最後一步跑 `paper_trade.py`，狀態與紀錄存在 `data/paper/state.json`（data 分支）。
+- 本金 100 萬：個股 50 萬（突破＋營收大增、環境分 ≥ 4 才買、停損 10%、回落 20% 出場，最多 10 檔）＋ 0050 擇時 50 萬（加權 > 60 日線且費半 > 50 日線）。
+- 收盤算訊號、隔天開盤成交；含手續費、證交稅、漲跌停買賣不到、除權息調整。規則來自 10 年回測（scripts/research_engine.py），不是投資建議。

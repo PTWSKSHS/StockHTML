@@ -25,6 +25,7 @@ OPTIONAL = [
     ('持股（外資／集保／董監）', ['update_holding.py']),
     ('營收／財報', ['update_fundamental.py']),
     ('個股分頁資料', ['build_stock_extra.py']),
+    ('GENIE 模擬交易', ['paper_trade.py']),
 ]
 
 

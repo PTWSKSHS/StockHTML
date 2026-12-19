@@ -692,3 +692,9 @@ td.gn-cell { text-align: center; }
 .gn-stats { grid-template-columns: repeat(4, 1fr); }
 .gn-tbl tr.gn-open td { background: var(--accent-bg); }
 body.layout-mobile .gn-stats { grid-template-columns: 1fr 1fr; }
+
+/* GENIE 模擬交易 */
+.pp-parts { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 6px; }
+.pp-chip { font-size: 12px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); background: var(--panel-2); }
+.pp-chip.on { color: var(--up); border-color: var(--up); font-weight: 700; }
+.pp-log { margin: 0; padding-left: 18px; font-size: 13px; color: var(--text-2); display: grid; gap: 3px; }
