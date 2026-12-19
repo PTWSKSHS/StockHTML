@@ -1,0 +1,4 @@
+{
+  "說明": "自己加的事件寫在 events 裡，例如 {\"date\": \"2027-01-28\", \"name\": \"美國 FOMC 利率決議\", \"tag\": \"美國\", \"time\": \"03:00\", \"info\": \"備註\"}。存檔後執行 python scripts/update_calendar.py 就會出現在行事曆。",
+  "events": []
+}
