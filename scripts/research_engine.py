@@ -168,7 +168,8 @@ class Ctx:
 
 
 # ================================================================ 投資組合模擬（通用）
-def sim(X, i0, i1, K, regime, entries=None, exit_fn=None, rebalance=None, trail=None):
+def sim(X, i0, i1, K, regime, entries=None, exit_fn=None, rebalance=None, trail=None, cap=None):
+    """cap(i)＝第 i 天收盤後允許的最多持股檔數（大盤水位控管）；不給就是 K"""
     st = X.st; dates = X.dates
     cash, pos, trades, curve = 1.0, {}, [], []
     pbuy, psell = [], []
@@ -209,9 +210,9 @@ def sim(X, i0, i1, K, regime, entries=None, exit_fn=None, rebalance=None, trail=
         if tgt is not None:
             ts = set(tgt); psell += [cd for cd in pos if cd not in ts]
             if regime[i]:
-                free = K - len(pos) + len(set(psell)); pbuy = [cd for cd in tgt if cd not in pos][:max(free, 0)]
+                free = (cap(i) if cap else K) - len(pos) + len(set(psell)); pbuy = [cd for cd in tgt if cd not in pos][:max(free, 0)]
         elif entries and regime[i]:
-            free = K - len(pos) + len(set(psell))
+            free = (cap(i) if cap else K) - len(pos) + len(set(psell))
             if free > 0: pbuy = [cd for cd in entries(i) if cd not in pos][:free]
     for code, p in pos.items():
         trades.append({'ret': st[code]['cf'][i1] * (1 - SELL) / (p['px'] * (1 + BUY)) - 1, 'days': i1 - p['i'], 'in': dates[p['i']], 'code': code, 'open': True})
