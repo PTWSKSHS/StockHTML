@@ -56,7 +56,8 @@ def build():
                     f = ref / pc if pc else 1
                     if abs(f - 1) > 0.002 and 0.01 < f < 100:
                         factors.append((i, f))
-                elif oo and (oo / pc < 0.6 or oo / pc > 1.6):
+                # 沒有漲跌值：跳空太大＝分割；停牌後恢復且超過漲跌停幅度＝減資，用開盤當參考價
+                elif oo and (oo / pc < 0.6 or oo / pc > 1.6 or (i - last > 1 and abs(oo / pc - 1) > 0.105)):
                     factors.append((i, oo / pc))
             o[i] = oo or cc; h[i] = hh or cc; l[i] = ll or cc; c[i] = cc; v[i] = sh or 0; amt[i] = am or 0
             last = i
