@@ -10,7 +10,8 @@
 流程：第 N 天收盤後算訊號 → 寫成「明天開盤的預定單」→ 第 N+1 天收盤後用當天開盤價成交。
   開盤就漲停（≥ 前收 ×1.095）買不到；開盤就跌停（≤ 前收 ×0.905）賣不掉，隔天再試。
   成本：買 0.1425%；賣 0.1425% ＋ 證交稅 0.3%（0050 0.1%）。用零股計算（整數股）。
-  除權息：當天抓證交所／櫃買的參考價，持股股數 ×(前收/參考價)，成本、最高價同比例調整（等同股利再投入）。
+  除權息／減資／分割：用官方參考價還原（paper_adjust.py），均線、新高、漲幅都用還原價；
+  持股股數 ×(前收/參考價)，成本、最高價同比例調整（等同股利再投入）。
 
 產出：data/paper/state.json（狀態＋全部紀錄，網站「模擬交易」頁讀這份）
 用法：python scripts/paper_trade.py            （同一天重跑會略過）
@@ -18,7 +19,8 @@
 import glob, json, math, os, re, sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from common import DATA, fetch_json, write_json, datetime_tw  # noqa: E402
+from common import DATA, write_json, datetime_tw  # noqa: E402
+import paper_adjust as PA  # noqa: E402
 
 CAP = 1_000_000
 K = 10
@@ -46,8 +48,8 @@ def load_klines():
 
 
 def series(st, code, dates):
-    b = st[code]['bars']
-    return [b[d][4] if d in b else None for d in dates]
+    b = st[code]['adj']   # 還原收盤價：均線、新高、漲幅都用這個
+    return [b.get(d) for d in dates]
 
 
 def macro(dates):
@@ -82,30 +84,6 @@ def revenue_at(day):
     return out if len(out) == 3 else None, (av[-1][0] if av else None)
 
 
-def exright(day):
-    """當天除權息：{代號: 參考價/前收}；抓不到回傳 None"""
-    y, m, d = day.split('-'); out = {}
-    try:
-        j = fetch_json(f'https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate={y}{m}{d}&endDate={y}{m}{d}&response=json')
-        for r in j.get('data') or []:
-            p, ref = num(r[3]), num(r[4])
-            if p and ref: out[r[1]] = ref / p
-        j = fetch_json(f'https://www.tpex.org.tw/www/zh-tw/bulletin/exDailyQ?startDate={y}/{m}/{d}&endDate={y}/{m}/{d}&response=json')
-        for t in j.get('tables') or []:
-            for r in t.get('data') or []:
-                p, ref = num(r[3]), num(r[4])
-                if p and ref: out[r[1]] = ref / p
-        return out
-    except Exception as e:
-        print('除權息抓取失敗：', e)
-        return None
-
-
-def num(x):
-    try: return float(str(x).replace(',', ''))
-    except Exception: return None
-
-
 # ---------------------------------------------------------------- 主程式
 def main():
     st = load_klines()
@@ -124,33 +102,34 @@ def main():
              'etf': {'cash': CAP / 2, 'sh': 0, 'cost': 0, 'since': None},
              'bench': {'sh': CAP * (1 - BUY) / p0, 'px': p0},
              'orders': [], 'trades': [], 'equity': [], 'log': []}
+    err = PA.apply(st, dates)
     bar = lambda cd, d=D: st.get(cd, {}).get('bars', {}).get(d)
     prev_d = dates[-2]
     notes = []
 
-    # 1) 除權息調整（今天是除權息日的持股；基準「0050 一直抱」也一樣）
+    # 1) 除權息／減資／分割：持股股數與成本跟著調整（基準「0050 一直抱」也一樣）
+    if err: notes.append('除權息／減資參考價抓取失敗，今天先用舊資料')
     if S['last']:
-        ex = exright(D)
-        if ex is None: notes.append('除權息資料抓取失敗，今天沒有調整')
-        ex = ex or {}
         for cd in list(S['stock']['pos']) + ['0050']:
-            f = ex.get(cd)
-            if not f or abs(f - 1) < 0.0005: continue
+            f = PA.since(st.get(cd, {}), S['last'], D)
+            if abs(f - 1) < 0.0005: continue
             if cd == '0050':
                 S['bench']['sh'] /= f
                 if S['etf']['sh']: S['etf']['sh'] /= f; S['etf']['cost'] *= f
-                notes.append(f'0050 除息，持股股數 ×{1 / f:.4f}（股利視同再投入）')
             else:
                 p = S['stock']['pos'][cd]; p['sh'] /= f; p['px'] *= f; p['hi'] *= f
-                notes.append(f'{cd} 除權息，股數 ×{1 / f:.4f}（股利視同再投入）')
+            notes.append(f'{cd} 除權息／減資／分割，股數 ×{1 / f:.4f}（股利視同再投入）')
+    def prev_close(cd):
+        """前一天收盤，換算成今天的參考價基準（除權息日才不會誤判漲跌停）"""
+        return st.get(cd, {}).get('adj', {}).get(prev_d)
 
     # 2) 成交昨天的預定單（用今天開盤價）
     keep = []
     for o in S['orders']:
-        b, pb = bar(o['code']), bar(o['code'], prev_d)
+        b = bar(o['code'])
         if not b or not b[1]:
             keep.append(o); continue
-        px, pc = b[1], (pb[4] if pb else b[1])
+        px = b[1]; pc = prev_close(o['code']) or px
         if o['side'] == 'sell':
             if px <= pc * 0.905:
                 o['note'] = '開盤跌停賣不掉，明天再試'; keep.append(o); continue
@@ -177,7 +156,7 @@ def main():
             else:
                 P = S['stock']; pos = P['pos']
                 if o['code'] in pos or len(pos) >= K: continue
-                eq = P['cash'] + sum(q['sh'] * (bar(c, prev_d) or bar(c) or [0, 0, 0, 0, q['px']])[4] for c, q in pos.items())
+                eq = P['cash'] + sum(q['sh'] * (prev_close(c) or (bar(c) or [0, 0, 0, 0, q['px']])[4]) for c, q in pos.items())
                 amt = min(eq / K, P['cash'])
                 if amt < eq / K * 0.5: continue
                 sh = math.floor(amt / (px * (1 + BUY)))

@@ -13,6 +13,7 @@
 import json, math, os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import paper_trade as P
+import paper_adjust as PA
 from common import DATA, write_json, datetime_tw  # noqa: E402
 
 CAP = 500_000
@@ -30,7 +31,7 @@ def ranks(st, dates, iD, rev):
         if sum(a20) / 20 < 3e7: continue
         y = rev[0].get(cd)
         if y is None: continue
-        cs = [b[d][4] for d in ds]
+        cs = [s['adj'][d] for d in ds]   # 還原價
         rets = [cs[k] / cs[k - 1] - 1 for k in range(1, len(cs))]
         m = sum(rets) / len(rets); sd = math.sqrt(sum((r - m) ** 2 for r in rets) / len(rets))
         pool.append([cd, y, cs[-1] / cs[0] - 1, -sd, s['name'], cs[-1], sd])
@@ -51,22 +52,23 @@ def main():
         print('今天已經跑過', D); return
     if S is None:
         S = {'start': D, 'cap': CAP, 'last': None, 'cash': CAP, 'pos': {}, 'orders': [], 'trades': [], 'equity': [], 'log': [], 'rebalanced': None}
+    err = PA.apply(st, dates)
     bar = lambda cd, d=D: st.get(cd, {}).get('bars', {}).get(d)
     notes = []
-    # 除權息
-    if S['last'] and S['pos']:
-        ex = P.exright(D)
-        if ex is None: notes.append('除權息資料抓取失敗，今天沒有調整')
+    # 除權息／減資／分割：持股跟著調整
+    if err: notes.append('除權息／減資參考價抓取失敗，今天先用舊資料')
+    if S['last']:
         for cd, p in S['pos'].items():
-            f = (ex or {}).get(cd)
-            if f and abs(f - 1) >= 0.0005:
-                p['sh'] /= f; p['px'] *= f; notes.append(f'{cd} 除權息，股數 ×{1 / f:.4f}（股利視同再投入）')
+            f = PA.since(st.get(cd, {}), S['last'], D)
+            if abs(f - 1) >= 0.0005:
+                p['sh'] /= f; p['px'] *= f; notes.append(f'{cd} 除權息／減資／分割，股數 ×{1 / f:.4f}（股利視同再投入）')
+    prev_close = lambda cd: st.get(cd, {}).get('adj', {}).get(prev_d)   # 換算成今天參考價基準的前收
     # 成交（先賣後買）
     keep = []
     for o in sorted(S['orders'], key=lambda o: o['side'] != 'sell'):
-        b, pb = bar(o['code']), bar(o['code'], prev_d)
+        b = bar(o['code'])
         if not b or not b[1]: keep.append(o); continue
-        px, pc = b[1], (pb[4] if pb else b[1])
+        px = b[1]; pc = prev_close(o['code']) or px
         if o['side'] == 'sell':
             if px <= pc * 0.905: o['note'] = '開盤跌停賣不掉，明天再試'; keep.append(o); continue
             p = S['pos'].pop(o['code'], None)
@@ -77,7 +79,7 @@ def main():
         else:
             if px >= pc * 1.095: notes.append(f"{o['code']} 開盤漲停買不到，取消"); continue
             if o['code'] in S['pos'] or len(S['pos']) >= K: continue
-            eq = S['cash'] + sum(q['sh'] * ((bar(c, prev_d) or bar(c) or [0, 0, 0, 0, q['px']])[4]) for c, q in S['pos'].items())
+            eq = S['cash'] + sum(q['sh'] * (prev_close(c) or (bar(c) or [0, 0, 0, 0, q['px']])[4]) for c, q in S['pos'].items())
             amt = min(eq / K, S['cash'])
             sh = math.floor(amt / (px * (1 + P.BUY)))
             if sh <= 0 or amt < eq / K * 0.5: notes.append(f"{o['code']} 現金不足沒買"); continue
