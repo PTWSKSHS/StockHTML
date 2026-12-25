@@ -27,6 +27,7 @@ OPTIONAL = [
     ('個股分頁資料', ['build_stock_extra.py']),
     ('GENIE 模擬交易', ['paper_trade.py']),
     ('GENIE 模擬交易（策略4）', ['paper_s4.py']),
+    ('GENIE 模擬交易（策略4新版）', ['paper_d.py']),
 ]
 
 

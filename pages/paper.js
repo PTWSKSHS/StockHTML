@@ -15,16 +15,18 @@
     data: ['paper/state.json', 'paper/s4.json'],
     destroy() { killChart(); },
 
-    render(el, ctx) {
+    async render(el, ctx) {
       const A = ctx.data['paper/state.json'], S4 = ctx.data['paper/s4.json'];
+      const S5 = await Data.get('paper/s4b.json').catch(() => null);   // D 帳戶：檔案還沒產生時其他帳戶照常顯示
       const ui = Store.get().ui; const sel = ui.paperAcc || 'A';
-      const C = compose(A, S4);
-      const ACC = [['A', 'A｜突破＋0050 擇時'], ['B', 'B｜策略4＋0050 一直抱'], ['C', 'C｜策略4＋突破個股']];
+      const C = compose(A, S4), C5 = compose(A, S5);
+      const ACC = [['A', 'A｜突破＋0050 擇時'], ['B', 'B｜策略4＋0050 一直抱'], ['C', 'C｜策略4＋突破個股'], ['D', 'D｜策略4新版＋0050 一直抱']];
       el.append(h('div.page-head', [h('h2.page-title', '🧪 模擬交易（GENIE）')]),
         h('div.seg.big', ACC.map(([k, t]) => h('button' + (k === sel ? '.on' : ''), { onclick: () => { ui.paperAcc = k; Store.save(); ctx.rerender ? ctx.rerender() : App.rerender(); } }, t))),
-        compareCard(A, C));
+        compareCard(A, C, C5));
       if (sel === 'A' || !C) return renderA(el, ctx, A);
-      renderS4(el, ctx, A, S4, C, sel);
+      if (sel === 'D' && !C5) return el.append(h('p.muted', 'D 帳戶還沒開始，下次盤後更新後就會出現。'));
+      if (sel === 'D') renderS4(el, ctx, A, S5, C5, sel); else renderS4(el, ctx, A, S4, C, sel);
     },
   });
 
@@ -35,7 +37,7 @@
     const st = ar[S4.start] || A.equity[A.equity.length - 1];
     const rows = S4.equity.filter(r => ar[r[0]]).map(r => {
       const a = ar[r[0]], e = a[4] / st[4] * 500000, m = a[2] / st[2] * 500000;
-      return { d: r[0], s4: r[1], etf: e, m1: m, B: r[1] + e, C: r[1] + m, bench: a[4] / st[4] * 1000000 };
+      return { d: r[0], s4: r[1], etf: e, m1: m, B: r[1] + e, C: r[1] + m, D: r[1] + e, bench: a[4] / st[4] * 1000000 };
     });
     return { start: S4.start, rows };
   }
@@ -44,46 +46,59 @@
     const last = vals.length ? vals[vals.length - 1] : cap;
     return { last, ret: last / cap - 1, mdd };
   }
-  function compareCard(A, C) {
+  function compareCard(A, C, C5) {
     const { h, num, pct, updown } = U;
-    const pa = perf((A.equity || []).map(r => r[1]), A.cap), pb = C ? perf(C.rows.map(r => r.B), 1e6) : null, pc = C ? perf(C.rows.map(r => r.C), 1e6) : null;
-    const pz = perf((A.equity || []).map(r => r[4]), A.cap);
-    const row = (n, start, p) => h('tr', [h('td.l', n), h('td', (start || '').replace(/-/g, '/')), h('td', p ? num(Math.round(p.last)) : '—'),
+    const row = (n, start, p) => h('tr', [h('td.l', { style: 'min-width:9em' }, n), h('td', (start || '').replace(/-/g, '/')), h('td', p ? num(Math.round(p.last)) : '—'),
       h('td.' + (p ? updown(p.ret) : ''), p ? pct(p.ret * 100) : '—'), h('td.down', p ? pct(p.mdd * 100) : '—')]);
-    return h('div.card', [h('h3.card-title', '三個帳戶比較（各 100 萬）'), h('div.table-wrap', h('table.tbl', [
-      h('thead', h('tr', ['帳戶', '開始', '總資產', '累計報酬', '最大回撤'].map((x, i) => h(i ? 'th' : 'th.l', x)))),
-      h('tbody', [row('A｜突破個股＋0050 擇時', A.start, pa), row('B｜策略4＋0050 一直抱', C && C.start, pb), row('C｜策略4＋突破個股', C && C.start, pc), row('對照：0050 一直抱', A.start, pz)]),
-    ])), h('p.note', 'B、C 的「突破個股」「0050」部位跟 A 用同一套規則、同樣 50 萬，所以直接共用 A 的紀錄；策略 4 是另一本 50 萬的帳。')]);
+    const table = rows => h('div.table-wrap', h('table.tbl', [h('thead', h('tr', ['帳戶', '開始', '總資產', '累計報酬', '最大回撤'].map((x, i) => h(i ? 'th' : 'th.l', x)))), h('tbody', rows)]));
+    const eq = A.equity || [];
+    const out = [h('h3.card-title', '四個帳戶比較（各 100 萬）'), table([
+      row('A｜突破個股＋0050 擇時', A.start, perf(eq.map(r => r[1]), A.cap)),
+      row('B｜策略4＋0050 一直抱', C && C.start, C && perf(C.rows.map(r => r.B), 1e6)),
+      row('C｜策略4＋突破個股', C && C.start, C && perf(C.rows.map(r => r.C), 1e6)),
+      row('D｜策略4新版＋0050 一直抱', C5 && C5.start, C5 && perf(C5.rows.map(r => r.D), 1e6)),
+      row('對照：0050 一直抱', A.start, perf(eq.map(r => r[4]), A.cap))]),
+    h('p.note', 'B、C、D 的「突破個股」「0050」部位跟 A 用同一套規則、同樣 50 萬，所以直接共用 A 的紀錄；策略 4 原版、新版各是一本 50 萬的帳。')];
+    // 大家開始的日子不同：從 D 開始那天重新起算，才能公平比較
+    if (C && C5 && C5.rows.length) {
+      const s0 = C5.start, from = (rows, cap) => { const v = rows.filter(r => r[0] >= s0).map(r => r[1]); return v.length ? perf(v.map(x => x / v[0] * cap), cap) : null; };
+      const cr = k => C.rows.map(r => [r.d, r[k]]);
+      out.push(h('h3.card-title', '公平比較：全部從 D 開始那天重新算'), table([
+        row('A', s0, from(eq.map(r => [r[0], r[1]]), 1e6)), row('B', s0, from(cr('B'), 1e6)), row('C', s0, from(cr('C'), 1e6)), row('D', s0, perf(C5.rows.map(r => r.D), 1e6)), row('0050 一直抱', s0, from(eq.map(r => [r[0], r[4]]), 1e6)),
+        row('只看策略 4 原版（50 萬）', s0, from(cr('s4'), 5e5)), row('只看策略 4 新版（50 萬）', s0, perf(C5.rows.map(r => r.s4), 5e5))]),
+      h('p.note', 'B 和 D 只差在策略 4 用原版還是新版。D 前 5 個交易日分批買進，還沒買滿，剛開始的差距參考就好。'));
+    }
+    return h('div.card', out);
   }
 
-  // B／C：策略 4 帳本＋另一半
+  // B／C／D：策略 4 帳本（D 用新版）＋另一半
   function renderS4(el, ctx, A, S, C, sel) {
     const { h, num, pct, updown } = U;
     const D = s => (s || '').replace(/-/g, '/');
     const money = v => num(Math.round(v));
     const tbl = (head, rows) => h('div.table-wrap', h('table.tbl', [h('thead', h('tr', head.map((x, i) => h(i ? 'th' : 'th.l', x)))), h('tbody', rows)]));
     const link = (code, name) => h('a.link', { onclick: () => ctx.navigate('stock', { code }) }, `${code} ${name || ''}`);
-    const last = C.rows[C.rows.length - 1];
+    const last = C.rows[C.rows.length - 1], isD = sel === 'D', etf = sel !== 'C', nm = isD ? '策略 4 新版' : '策略 4';
     el.append(h('div.page-sub', `從 ${D(S.start)} 開始｜資料日期 ${D(S.last)}｜營收用到 ${S.revYm || '—'}｜${S.built || ''}`),
-      h('p.note', '策略 4（50 萬）：每月 11 日後第一個交易日換股。股票池＝20 日均成交額 ≥ 3000 萬、排除 KY；打分＝營收年增 35%＋60 日漲幅 35%＋低波動 30%；持有前 10 名，跌出前 15 名才賣。另一半：'
-        + (sel === 'B' ? '0050 一直抱 50 萬。' : '跟 A 一樣的突破個股（50 萬，詳細看 A 帳戶）。') + '規則自動算出的模擬結果，不是投資建議。'),
+      h('p.note', (isD ? '策略 4 新版（50 萬，分 5 批、每批 10 萬）：第 1 批在每月 11 日後第一個交易日換股，其餘依序晚 1～4 個交易日。股票池跟原版相同；打分＝營收年增 35%＋60 日漲幅 17.5%＋120 日漲幅 17.5%＋低波動 30%；每批持有前 10 名、買進時要站上 60 日線，跌出前 30 名才賣。另一半：' : '策略 4（50 萬）：每月 11 日後第一個交易日換股。股票池＝20 日均成交額 ≥ 3000 萬、排除 KY；打分＝營收年增 35%＋60 日漲幅 35%＋低波動 30%；持有前 10 名，跌出前 15 名才賣。另一半：')
+        + (etf ? '0050 一直抱 50 萬。' : '跟 A 一樣的突破個股（50 萬，詳細看 A 帳戶）。') + '規則自動算出的模擬結果，不是投資建議。'),
       h('div.stat-cards', [
-        h('div.stat', [h('div.l', '總資產'), h('div.v', money(last[sel])), h('div.l', `策略4 ${money(last.s4)}｜${sel === 'B' ? '0050' : '突破個股'} ${money(sel === 'B' ? last.etf : last.m1)}`)]),
-        h('div.stat', [h('div.l', '策略 4 持股'), h('div.v', Object.keys(S.pos).length + ' / 10 檔'), h('div.l', `現金 ${money(S.cash)}`)]),
+        h('div.stat', [h('div.l', '總資產'), h('div.v', money(last[sel])), h('div.l', `${isD ? '策略4新版' : '策略4'} ${money(last.s4)}｜${etf ? '0050' : '突破個股'} ${money(etf ? last.etf : last.m1)}`)]),
+        h('div.stat', [h('div.l', nm + ' 持股'), h('div.v', Object.keys(S.pos).length + (isD ? ' 檔' : ' / 10 檔')), h('div.l', `現金 ${money(S.cash)}`)]),
       ]));
     const orders = S.orders || [];
-    el.append(h('div.card', [h('h3.card-title', `策略 4：下一個交易日開盤的預定單（${orders.length} 筆）`),
-      orders.length ? tbl(['股票', '動作', '理由'], orders.map(o => h('tr', [h('td.l', link(o.code, o.name)), h('td.' + (o.side === 'buy' ? 'up' : 'down'), o.side === 'buy' ? '買進' : '賣出'), h('td.l.wrap', o.why + (o.note ? `（${o.note}）` : ''))]))) : h('p.muted', '沒有要下的單（下次換股：每月 11 日後第一個交易日）。')]));
+    el.append(h('div.card', [h('h3.card-title', `${nm}：下一個交易日開盤的預定單（${orders.length} 筆）`),
+      orders.length ? tbl(['股票', '動作', '理由'], orders.map(o => h('tr', [h('td.l', link(o.code, o.name)), h('td.' + (o.side === 'buy' ? 'up' : 'down'), o.side === 'buy' ? '買進' : '賣出'), h('td.l.wrap', (o.b ? `第 ${o.b} 批：` : '') + o.why + (o.note ? `（${o.note}）` : ''))]))) : h('p.muted', '沒有要下的單（下次換股：每月 11 日後第一個交易日）。')]));
     const pos = Object.entries(S.pos);
-    el.append(h('div.card', [h('h3.card-title', `策略 4：目前持股（${pos.length} 檔）`),
-      pos.length ? tbl(['股票', '買進日', '股數', '成本', '現價', '報酬', '市值'], pos.map(([cd, p]) => { const r = p.c / p.px - 1; return h('tr', [h('td.l', link(cd, p.name)), h('td', D(p.in).slice(2)), h('td', num(p.sh, 0)), h('td', num(p.px, 2)), h('td', num(p.c, 2)), h('td.' + updown(r), pct(r * 100)), h('td', money(p.sh * p.c))]); })) : h('p.muted', '目前空手。')]));
+    el.append(h('div.card', [h('h3.card-title', `${nm}：目前持股（${pos.length} 檔）`),
+      pos.length ? tbl(['股票', '買進日', '股數', '成本', '現價', '報酬', '市值'], pos.map(([cd, p]) => { const r = p.c / p.px - 1; return h('tr', [h('td.l', [link(cd, p.name), p.b ? h('span.muted', `（第 ${p.b.join('、')} 批）`) : null]), h('td', D(p.in).slice(2)), h('td', num(p.sh, 0)), h('td', num(p.px, 2)), h('td', num(p.c, 2)), h('td.' + updown(r), pct(r * 100)), h('td', money(p.sh * p.c))]); })) : h('p.muted', '目前空手。')]));
     const rk = S.ranks || [];
-    if (rk.length) el.append(h('div.card', [h('h3.card-title', '策略 4：今天的排名（前 20）'),
-      tbl(['名次', '股票', '總分', '營收年增', '60 日漲幅', '日波動'], rk.map((r, k) => h('tr', [h('td.l', String(k + 1)), h('td.l', link(r[0], r[2])), h('td', String(r[1])), h('td', pct(r[3] * 100, 0)), h('td', pct(r[4] * 100, 0)), h('td', (r[5] * 100).toFixed(1) + '%')])))]));
+    if (rk.length) el.append(h('div.card', [h('h3.card-title', nm + '：今天的排名（前 20）'),
+      tbl(['名次', '股票', '總分', '營收年增', '60 日漲幅', ...(isD ? ['120 日漲幅', '60 日線'] : []), '日波動'], rk.map((r, k) => h('tr', [h('td.l', String(k + 1)), h('td.l', link(r[0], r[2])), h('td', String(r[1])), h('td', pct(r[3] * 100, 0)), h('td', pct(r[4] * 100, 0)), ...(isD ? [h('td', r[6] == null ? '—' : pct(r[6] * 100, 0)), h('td', r[7] ? '站上' : '跌破')] : []), h('td', (r[5] * 100).toFixed(1) + '%')])))]));
     const tr = (S.trades || []).slice().reverse();
-    el.append(h('div.card', [h('h3.card-title', `策略 4：交易紀錄（${tr.length} 筆）`),
+    el.append(h('div.card', [h('h3.card-title', `${nm}：交易紀錄（${tr.length} 筆）`),
       tr.length ? tbl(['日期', '股票', '動作', '價格', '股數', '報酬', '理由'], tr.map(t => h('tr', [h('td.l', D(t.buy ? t.in : t.out).slice(2)), h('td.l', link(t.code, t.name)), h('td.' + (t.buy ? 'up' : 'down'), t.buy ? '買進' : '賣出'), h('td', num(t.buy ? t.pin : t.pout, 2)), h('td', num(t.sh, 0)), h('td.' + (t.buy ? '' : updown(t.ret)), t.buy ? '—' : pct(t.ret * 100)), h('td.l.wrap', t.why)]))) : h('p.muted', '還沒有成交。')]));
-    if ((S.log || []).length) el.append(h('div.card', [h('h3.card-title', '策略 4：每日備註'), h('ul.pp-log', S.log.slice(0, 20).map(l => h('li', `${D(l.date)}：${l.notes.join('；')}`)))]));
+    if ((S.log || []).length) el.append(h('div.card', [h('h3.card-title', nm + '：每日備註'), h('ul.pp-log', S.log.slice(0, 20).map(l => h('li', `${D(l.date)}：${l.notes.join('；')}`)))]));
   }
 
   function renderA(el, ctx, S) {
