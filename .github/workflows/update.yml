@@ -14,9 +14,11 @@ name: 每日更新
 
 on:
   schedule:
-    # GitHub 用的是 UTC 時間：13:30 UTC = 台灣晚上 21:30，週一到週五
-    # 免費方案的排程常常會晚 10～30 分鐘才開始，這是正常的
-    - cron: '30 13 * * 1-5'
+    # GitHub 用的是 UTC 時間（台灣時間減 8 小時）。免費排程常常會晚好幾個小時才開始，
+    # 所以排三個時段，避開整點和半點；已經更新完整的話，後面的時段會自動跳過（scripts/need_update.py）
+    - cron: '43 11 * * 1-5'   # 台灣 19:43（融資融券還沒公布，之後的時段會補）
+    - cron: '13 15 * * 1-5'   # 台灣 23:13
+    - cron: '13 19 * * 1-5'   # 台灣隔天 03:13（備用）
   workflow_dispatch:
 
 permissions:
@@ -53,12 +55,19 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: 看看需不需要更新（手動執行一定會跑）
+        id: need
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then python scripts/need_update.py; else echo "run=true" >> "$GITHUB_OUTPUT"; fi
+
       - name: 抓盤後資料
         id: upd
+        if: steps.need.outputs.run == 'true'
         continue-on-error: true
         run: python scripts/update_all.py
 
       - name: 存回 data 分支（只留最新一份）
+        if: steps.need.outputs.run == 'true'
         working-directory: data
         run: |
           git config user.name  "github-actions[bot]"
@@ -69,15 +78,18 @@ jobs:
           git push -f origin latest:data
 
       - name: 產生 GENIE 版（genie.html 就是 index.html 的複本，網址不同就切換）
+        if: steps.need.outputs.run == 'true'
         run: cp index.html genie.html
 
       - name: 準備網站檔案
+        if: steps.need.outputs.run == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
 
       - name: 發佈網站
         id: deploy1
+        if: steps.need.outputs.run == 'true'
         continue-on-error: true
         uses: actions/deploy-pages@v4
 

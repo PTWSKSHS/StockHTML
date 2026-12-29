@@ -84,6 +84,17 @@ def revenue_at(day):
     return out if len(out) == 3 else None, (av[-1][0] if av else None)
 
 
+def catch_up(main, file):
+    """排程漏跑時，把上次之後的每個交易日依序補跑，成交日期才不會錯開。有指定日期（測試）就只跑那天。"""
+    if len(sys.argv) == 1 and os.path.exists(file):
+        last = json.load(open(file, encoding='utf-8'))['last']
+        days = [b[0] for b in json.load(open(os.path.join(DATA, 'kline', '0050.json'), encoding='utf-8'))['bars'] if b[4] and b[0] > last]
+        for d in days[:-1]:
+            print('補跑', d); sys.argv = [sys.argv[0], d]; main()
+        sys.argv = sys.argv[:1]
+    main()
+
+
 # ---------------------------------------------------------------- 主程式
 def main():
     st = load_klines()
@@ -257,4 +268,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    catch_up(main, STATE)
