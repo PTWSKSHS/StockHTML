@@ -699,14 +699,19 @@ body.layout-mobile .gn-stats { grid-template-columns: 1fr 1fr; }
 .pp-chip.on { color: var(--up); border-color: var(--up); font-weight: 700; }
 .pp-log { margin: 0; padding-left: 18px; font-size: 13px; color: var(--text-2); display: grid; gap: 3px; }
 
-/* 強勢族群 */
+/* 強勢族群（深色版的紅綠調亮一點，小字才看得清楚） */
+body.theme-dark .gp-list, body.theme-dark .gp-key { --up: #ff7575; --down: #34d399; }
+body.theme-dark .gp-head small { color: #d3dcea; }
+.gp-tags .tag { font-size: 12px; padding: 2px 8px; border-color: transparent; background: var(--panel-3); color: var(--text); }
+.gp-tags .tag.bull { background: #c81e1e; color: #fff; }
+.gp-tags .tag.warn { background: #f5b301; color: #1a1300; }
 .gp-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; font-size: 13px; }
 .gp-key { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--text-2); }
 .gp-key i, .gp-strip i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; background: var(--panel-2); border: 1px solid var(--border); }
 .gp-key i:not(:first-child) { margin-left: 6px; }
 .gp-key i.s3, .gp-strip i.s3 { background: var(--up); border-color: transparent; }
-.gp-key i.s2, .gp-strip i.s2 { background: rgba(239,68,68,.35); border-color: transparent; }
-.gp-key i.s1, .gp-strip i.s1 { background: rgba(16,185,129,.35); border-color: transparent; }
+.gp-key i.s2, .gp-strip i.s2 { background: rgba(239,68,68,.5); border-color: transparent; }
+.gp-key i.s1, .gp-strip i.s1 { background: rgba(16,185,129,.5); border-color: transparent; }
 .gp-key i.s0, .gp-strip i.s0 { background: var(--down); border-color: transparent; }
 .gp-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
 .gp-row { padding: 0; overflow: hidden; }
