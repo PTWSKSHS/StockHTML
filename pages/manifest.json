@@ -8,6 +8,7 @@
     { "id": "margin",        "file": "margin.js",        "enabled": true },
     { "id": "futures",       "file": "futures.js",       "enabled": true },
     { "id": "heatmap",       "file": "heatmap.js",       "enabled": true },
+    { "id": "groups",        "file": "groups.js",        "enabled": true },
     { "id": "screener",      "file": "screener.js",      "enabled": true },
     { "id": "signals",       "file": "signals.js",       "enabled": true },
     { "id": "backtest",      "file": "backtest.js",      "enabled": true },

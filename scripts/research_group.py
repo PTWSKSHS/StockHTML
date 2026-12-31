@@ -4,7 +4,7 @@
 2017-2020 前段、2021 以後後段分開看。
 分類：coarse＝證交所產業別（33 類）；fine＝官方「產業價值鏈」細分類（research/chain.json，一檔可屬於多個族群；
 不含人工智慧、區塊鏈等題材頁，因為那是事後才歸類的）。
-用法：python scripts/research_group.py [group|stock|port|s4] [coarse|fine]（可分開同時跑）
+用法：python scripts/research_group.py [group|stock|port|s4|kind] [coarse|fine]（可分開同時跑）
 """
 import json, os, sys
 from bisect import bisect_left
@@ -194,6 +194,23 @@ def part_port(L):
                 print(f"每20天換:近{n}天最強{ng}族群各{ns}檔 起點{o:2d}   {seg(cv)} | {s['n']}筆 勝率{s['win']:.0%} 賺賠比{s['pf']:.2f}", flush=True)
 
 
+def part_kind(L):
+    """頁面用的分類：連強再分成 整群（過半贏平均＋六成月線上揚）／月線未齊／少數幾檔拉動／只是反彈"""
+    mem = {}; st = L.X.st; by = {g: [c for c in L.codes if g in L.ind[c]] for g in L.groups}; avg = {}
+    def kind(g, i):
+        if (g, i) in mem: return mem[g, i]
+        r20 = sum(L.ret[g][k] - L.all[k] for k in range(i - 19, i + 1)); ch = lambda c: st[c]['cf'][i] / st[c]['cf'][i - 20] - 1
+        if i not in avg: v = [x for x in (ch(c) for c in L.codes if st[c]['a20'][i] >= LIQ) if not isn(x)]; avg[i] = sum(v) / len(v)
+        v = [x for x in (ch(c) for c in by[g] if st[c]['a20'][i] >= LIQ) if not isn(x)]; beat = sum(x > avg[i] for x in v) / max(len(v), 1)
+        mem[g, i] = 'back' if r20 <= 0 else 'few' if beat < .5 else 'all' if L.up[g][i] >= .6 else 'part'; return mem[g, i]
+    def pick(k):
+        def f(i):
+            gs = {g for g in L.ok(i) if L.hot[g][i] >= 5 and kind(g, i) == k}; return [c for c in L.codes if any(g in gs for g in L.ind[c])]
+        return f
+    def ris(k): f = pick(k); return lambda i: [c for c in f(i) if L.rising(c, i)]
+    table(L, [('整群連強', pick('all')), ('連強 月線未齊', pick('part')), ('少數幾檔拉動', pick('few')), ('只是反彈', pick('back')), ('整群連強+個股月線上揚', ris('all')), ('少數拉動+個股月線上揚', ris('few'))])
+
+
 def part_s4(L):
     """族群強度能不能幫策略 4 新版（A/B 對照：同樣 5 種換股日平均）"""
     import research_s4plus as S
@@ -221,4 +238,4 @@ def part_s4(L):
 if __name__ == '__main__':
     p = sys.argv[1] if len(sys.argv) > 1 else 'group'; L = G(sys.argv[2:] == ['fine'])
     print(p, sys.argv[2:], L.X.dates[250], '～', L.X.dates[-1], '族群', len(L.groups), '股票', len(L.codes), flush=True)
-    {'group': part_group, 'stock': part_stock, 'port': part_port, 's4': part_s4}[p](L)
+    {'group': part_group, 'stock': part_stock, 'port': part_port, 's4': part_s4, 'kind': part_kind}[p](L)

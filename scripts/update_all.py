@@ -28,6 +28,7 @@ OPTIONAL = [
     ('GENIE 模擬交易', ['paper_trade.py']),
     ('GENIE 模擬交易（策略4）', ['paper_s4.py']),
     ('GENIE 模擬交易（策略4新版）', ['paper_d.py']),
+    ('強勢族群', ['build_groups.py']),   # 放在模擬交易後面，共用它抓好的除權息參考價
 ]
 
 

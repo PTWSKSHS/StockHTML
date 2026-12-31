@@ -30,6 +30,7 @@
 | `python scripts/update_disposition.py` | 注意／處置股；第一次用 `--days 70` 回補（算 30 個營業日內次數） |
 | `python scripts/update_calendar.py` | 行事曆（除權息、法說會、休市日、台指期結算日、自訂事件） |
 | `python scripts/build_heatmap.py` | 熱力圖（產業別＋漲跌） |
+| `python scripts/build_groups.py` | 強勢族群（產業價值鏈細分類；分類每 30 天重抓一次，`--refresh` 立刻重抓） |
 | `python scripts/update_market.py` | 首頁行情卡（台股、國際）、漲跌家數、加權指數分時 |
 | `python scripts/update_etf.py` | 主動式 ETF（規模、淨值、折溢價、申購買回；每天累積） |
 | `python scripts/probe_sources.py 20261204` | 重新實測所有資料來源（結果寫到 `data/probe_report.json`） |
