@@ -1,0 +1,129 @@
+{
+ "jobs": {
+  "daily": {
+   "lastRun": "2027-01-02 08:38:40",
+   "ok": true,
+   "message": "新抓 0 天；累積 1268 個交易日；個股 2434 檔",
+   "lastSuccess": "2027-01-02 08:38:40",
+   "dataDate": "2026-12-31",
+   "files": [
+    "stocks.json",
+    "quotes.json",
+    "kline/*.json",
+    "market/taiex.json"
+   ]
+  },
+  "chips": {
+   "lastRun": "2027-01-02 08:38:44",
+   "ok": true,
+   "message": "新抓 0 天；累積 250 個交易日",
+   "lastSuccess": "2027-01-02 08:38:44",
+   "dataDate": "2026-12-31",
+   "files": [
+    "chips/summary.json",
+    "chips/day/*.json",
+    "chips/dates.json"
+   ]
+  },
+  "screener": {
+   "lastRun": "2027-01-02 08:38:44",
+   "ok": true,
+   "message": "選股資料：2434 檔，價格 70 天、籌碼 20 天（3.9 MB）",
+   "lastSuccess": "2027-01-02 08:38:44",
+   "dataDate": "2026-12-31",
+   "files": [
+    "screener/dataset.json"
+   ]
+  },
+  "futures": {
+   "lastRun": "2027-01-02 08:39:45",
+   "ok": false,
+   "message": "HTTP Error 403: Forbidden",
+   "lastSuccess": "2027-01-01 03:00:43",
+   "dataDate": "2026-12-31",
+   "files": [
+    "futures/summary.json"
+   ]
+  },
+  "disposition": {
+   "lastRun": "2027-01-02 08:39:57",
+   "ok": true,
+   "message": "注意名單累積 60 天",
+   "lastSuccess": "2027-01-02 08:39:57",
+   "dataDate": "2026-12-31",
+   "files": [
+    "disposition/summary.json"
+   ]
+  },
+  "calendar": {
+   "lastRun": "2027-01-02 08:40:03",
+   "ok": true,
+   "message": "除權息 45、法說會 22、休市 29、結算 2、自訂 0",
+   "lastSuccess": "2027-01-02 08:40:03",
+   "dataDate": "2027-01-02",
+   "files": [
+    "calendar/events.json"
+   ]
+  },
+  "heatmap": {
+   "lastRun": "2027-01-02 08:40:12",
+   "ok": true,
+   "message": "35 個產業",
+   "lastSuccess": "2027-01-02 08:40:12",
+   "dataDate": "2026-12-31",
+   "files": [
+    "heatmap/summary.json"
+   ]
+  },
+  "market": {
+   "lastRun": "2027-01-02 08:40:08",
+   "ok": true,
+   "message": "行情卡 16 張｜部分失敗：美元匯率：HTTP Error 403: Forbidden",
+   "lastSuccess": "2027-01-02 08:40:08",
+   "dataDate": "2026-12-31",
+   "files": [
+    "market/cards.json",
+    "market/intraday/taiex.json"
+   ]
+  },
+  "etf": {
+   "lastRun": "2027-01-02 08:40:09",
+   "ok": true,
+   "message": "主動式 ETF 2 檔，累積 21 天（持股明細未提供）",
+   "lastSuccess": "2027-01-02 08:40:09",
+   "dataDate": "2027-01-01",
+   "files": [
+    "etf/active.json"
+   ]
+  },
+  "extra": {
+   "lastRun": "2027-01-02 08:42:20",
+   "ok": true,
+   "message": "個股資料 2434 檔",
+   "lastSuccess": "2027-01-02 08:42:20"
+  },
+  "holding": {
+   "lastRun": "2027-01-02 08:41:13",
+   "ok": true,
+   "message": "外資持股 OK（2026-12-31）；集保 OK（2026-12-31）；董監 OK（2026-11）",
+   "lastSuccess": "2027-01-02 08:41:13"
+  },
+  "fundamental": {
+   "lastRun": "2027-01-02 08:42:16",
+   "ok": true,
+   "message": "月營收 OK（最新 2026-11）；損益表 OK（最新 2026Q3）",
+   "lastSuccess": "2027-01-02 08:42:16"
+  },
+  "groups": {
+   "lastRun": "2027-01-02 08:42:31",
+   "ok": true,
+   "message": "109 個族群，連強 11 個",
+   "lastSuccess": "2027-01-02 08:42:31",
+   "dataDate": "2026-12-31",
+   "files": [
+    "groups/summary.json"
+   ]
+  }
+ },
+ "updated": "2027-01-02 08:42:31"
+}
